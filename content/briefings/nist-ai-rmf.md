@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [NIST]
 date_added: 2026-06-24
-last_verified: 2026-08-18
+last_verified: 2026-12-21
 status: live
 tags: [governance, standards, trust, risk, accountability]
 ---
@@ -45,12 +45,20 @@ It is voluntary and high-level. It confers a shared vocabulary and a defensible 
 
 ## Since publication
 
-NIST's page now states that "The AI RMF 1.0 is being revised as part of the White House AI Action Plan."
-No revised version has been published at the time of this verification, so AI RMF 1.0 (NIST AI 100-1,
-2023) remains the current framework and the four functions described above are unchanged. NIST also
-released a concept note on April 7, 2026 for an AI RMF Profile on Trustworthy AI in Critical
-Infrastructure. Treat the framework as stable but under active revision, and check the version before
-citing a specific subcategory.
+On December 9, 2026, NIST released an initial public draft of a successor, the [Super Intelligence Risk
+Management Framework (SI RMF 2.0)](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf)
+(NIST SP 2400-101), with comments open until February 8, 2027. The new name follows a September 2026
+executive order directing agencies to replace "artificial intelligence" with "super intelligence." It is a
+draft: AI RMF 1.0 (NIST AI 100-1, 2023) remains the final version, and the note above describes it.
+
+The draft keeps the four functions (govern, map, measure, manage), and NIST says updates to them are
+"intended to be backwards compatible" with existing mappings and profiles. The list of trustworthiness
+characteristics does change: "fair with harmful bias managed" becomes "Fair," and a separate "Accurate with
+Systematic Error Managed" is added. If you mapped a behavioral contract to the 1.0 list, that is the part to
+recheck when the final version is published.
+
+NIST also released a concept note on April 7, 2026 for an AI RMF Profile on Trustworthy AI in Critical
+Infrastructure.
 
 ## Source
 

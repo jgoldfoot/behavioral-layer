@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [AI Security Institute]
 date_added: 2026-08-11
-last_verified: 2026-08-11
+last_verified: 2026-12-21
 status: live
 tags: [incident, evaluation-safety, agentic-attack, deception, over-agency, monitoring, containment, security]
 ---

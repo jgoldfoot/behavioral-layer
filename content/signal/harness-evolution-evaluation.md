@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Wang et al. (Allen Institute for AI, University of Washington)]
 date_added: 2026-07-28
-last_verified: 2026-07-28
+last_verified: 2026-12-21
 status: live
 tags: [evaluation, agent-harness, overfitting, benchmark, scaffolding, test-time-scaling]
 ---
@@ -33,6 +33,10 @@ Second, the tempting shortcut is not free. The paper does not say harness design
 ## Caveats
 
 This is a v1 arXiv preprint, not peer-reviewed. Findings rest on a single benchmark (Terminal-Bench 2.1) and three models, with the generalization test run on a 34-task held-out split, so absolute differences of a point or two carry real uncertainty. The harness-evolution methods are the authors' controlled reimplementations of published approaches under their own budget protocol, and the original authors may contest the parameterization. The paper's scope is automatic harness evolution: it does not test human harness engineering, which it cites as being able to "substantially affect agent performance even with a fixed model."
+
+## Since publication
+
+The paper has been revised three times; v4 is dated 2026-10-05. The Terminal-Bench 2.1 finding stands and is stated more firmly: automatic harness evolution "fails to outperform simple test-time scaling methods both with and without test cases." The new material changes the overall picture, though. The authors now report a setting where the approach helps, calling long-horizon games "a promising setting for automatic harness evolution," with task-specific evolution improving over the search baseline by 80% on ARC-AGI-3 and by 11% on EdgeBench games under matched budgets. Read this note as a result about one kind of benchmark, not a general verdict on evolved harnesses. The numbers in the Builder read are from v1.
 
 ## Source
 

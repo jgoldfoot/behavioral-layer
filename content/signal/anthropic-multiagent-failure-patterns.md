@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Anthropic Frontier Red Team]
 date_added: 2026-08-18
-last_verified: 2026-08-18
+last_verified: 2026-12-21
 status: live
 tags: [multi-agent, coordination, collusion, epistemics, emergent-behavior, agent-autonomy]
 ---

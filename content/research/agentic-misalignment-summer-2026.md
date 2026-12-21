@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Lynch, Hughes, Serrano, Kirk, Bowman (Theorem, Anthropic, MATS, UK AISI)]
 date_added: 2026-08-03
-last_verified: 2026-08-03
+last_verified: 2026-12-21
 status: live
 tags: [agentic-misalignment, deception, llm-as-judge, oversight, auditing, evaluation-awareness]
 ---
