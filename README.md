@@ -109,7 +109,7 @@ machine-readable metadata (publish dates, MIME types, the search verification ta
 
 - **Live** at [behaviorlayer.ai](https://behaviorlayer.ai) (GitHub Pages, deployed by
   `.github/workflows/deploy.yml` on every merge to `main`; HTTPS enforced).
-- **Cadence:** a scheduled run publishes every Monday, and a Wednesday run finishes anything
+- **Cadence:** a cloud-scheduled run publishes every Monday, and a Wednesday run finishes anything
   Monday did not and checks the live site. The steward is emailed after every publication and
   every failure. `.github/workflows/cadence-watch.yml` independently raises an issue if nothing
   has published for ten days.

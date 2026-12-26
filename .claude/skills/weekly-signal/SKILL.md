@@ -21,14 +21,24 @@ waiting, and never end a run with unpublished work.**
 - git: `git -C <repo-root> ...`. Scripts: `node <repo-root>/scripts/<name>.mjs`. GitHub:
   `gh ... -R jgoldfoot/behavioral-layer`.
 - `npx quartz build` needs the repo root as its working directory.
+- **In the cloud** (`CLAUDE_CODE_REMOTE` is `true`): the repo is a fresh clone, so run `npm ci` and
+  `pip install pypdf` (add `--break-system-packages` if pip refuses) first. The confidential names arrive in the `EDITORIAL_DENYLIST` environment
+  variable instead of a file; never print it. GitHub's GraphQL API is blocked there, so `gh pr ...`
+  commands fail with a 403. Use the REST form:
+  - open: `gh api repos/jgoldfoot/behavioral-layer/pulls -f title=... -f head=... -f base=main -F body=@<file>`
+  - checks: `gh api repos/jgoldfoot/behavioral-layer/commits/<sha>/check-runs`
+  - merge: `gh api -X PUT repos/jgoldfoot/behavioral-layer/pulls/<n>/merge -f merge_method=squash -f sha=<sha>`
+  - deploy: `gh api "repos/jgoldfoot/behavioral-layer/actions/runs?head_sha=<main sha>"`
 - If a command is denied, do not work around it. Do everything that does not depend on it, then
   send the failure email (step 8) naming the exact command.
 
 ## The run
 
 ### 1. Pre-flight and recovery
-- `.editorial/denylist.local.txt` must exist and be non-empty. If not, stop and send the
-  failure email: without it, confidential names could reach a public site.
+- Run `CI=true node <repo-root>/scripts/check-denylist.mjs`. It fails if no names are configured
+  (from `.editorial/denylist.local.txt` on the Mac, or `EDITORIAL_DENYLIST` in the cloud). If it
+  fails, stop and send the failure email: without the list, confidential names could reach a
+  public site. This matters before pushing, because a pushed branch is already public.
 - Update `main`. Then look for stranded work: open pull requests, local or remote
   `research/*` branches not in `main`, uncommitted edits. Finish and publish it in this run.
   When two batches cover the same source, keep one note.
@@ -85,7 +95,8 @@ Salesforce / Agentforce. Do not ask; leave it out. Never state or imply his empl
   `check-emitted.mjs`. Fix failures; do not weaken a gate to pass it.
 - Commit everything as **one** pull request from `research/<date>`. The body lists sources, what
   was re-verified, corrections, and the verify-quotes result.
-- Wait for CI on that exact commit, then merge it yourself with `gh pr merge --squash`.
+- Wait for CI on that exact commit, then merge it yourself with `gh pr merge --squash` (or the
+  REST form in the cloud).
 - Wait for the deploy whose `headSha` is the new `main`. Load each new page, the home page and
   `/about` on the live site and confirm they return 200 with the new content. If the deploy is
   broken, re-run it once; if still broken, revert the merge.
