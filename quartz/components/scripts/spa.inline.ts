@@ -56,10 +56,26 @@ function startLoading() {
   }, 100)
 }
 
+// Each history entry remembers how far down its page the reader was, so Back returns them there
+// at once. The browser cannot do it for us: it restores before the old content is back.
+const savePlace = () => history.replaceState({ ...history.state, y: window.scrollY }, "")
+let placeTimer: number | undefined
+window.addEventListener("scroll", () => {
+  window.clearTimeout(placeTimer)
+  placeTimer = window.setTimeout(savePlace, 100)
+})
+history.scrollRestoration = "manual"
+window.addEventListener("pageshow", () => (history.scrollRestoration = "manual"))
+// Leaving the site or reloading: the browser restores those itself.
+window.addEventListener("pagehide", () => (history.scrollRestoration = "auto"))
+
 let isNavigating = false
+let missedBack = false
 let p: DOMParser
 async function _navigate(url: URL, isBack: boolean = false) {
   isNavigating = true
+  const place: number | undefined = isBack ? history.state?.y : undefined
+  if (!isBack) savePlace()
   startLoading()
   p = p || new DOMParser()
   const contents = await fetchCanonical(url)
@@ -101,11 +117,16 @@ async function _navigate(url: URL, isBack: boolean = false) {
   announcer.dataset.persist = ""
   html.body.appendChild(announcer)
 
+  // The homepage chart draws itself once per visit, not on every return to the page.
+  document.documentElement.dataset.navigated = ""
+
   // morph body
   await micromorph(document.body, html.body)
 
   // scroll into place and add history
-  if (!isBack) {
+  if (place !== undefined) {
+    window.scrollTo({ top: place })
+  } else {
     if (url.hash) {
       const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
       el?.scrollIntoView()
@@ -131,7 +152,11 @@ async function _navigate(url: URL, isBack: boolean = false) {
 }
 
 async function navigate(url: URL, isBack: boolean = false) {
-  if (isNavigating) return
+  if (isNavigating) {
+    // A second quick Back has already changed the address, so load that page next.
+    missedBack ||= isBack
+    return
+  }
   isNavigating = true
   try {
     await _navigate(url, isBack)
@@ -140,6 +165,10 @@ async function navigate(url: URL, isBack: boolean = false) {
     window.location.assign(url)
   } finally {
     isNavigating = false
+    if (missedBack) {
+      missedBack = false
+      navigate(new URL(window.location.toString()), true)
+    }
   }
 }
 
@@ -154,6 +183,7 @@ function createRouter() {
       event.preventDefault()
 
       if (isSamePage(url) && url.hash) {
+        savePlace()
         const el = document.getElementById(decodeURIComponent(url.hash.substring(1)))
         el?.scrollIntoView()
         history.pushState({}, "", url)

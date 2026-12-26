@@ -73,6 +73,7 @@ export default (() => {
     const credit = creditOf(fileData)
     const covers = coversOf(fileData)
     const section = sectionOf(fileData)
+    const kind = String(fm.type)
     return (
       <>
         <div class="page-head">
@@ -112,8 +113,8 @@ export default (() => {
                 <a class="link" href={`/${section}/`}>
                   {sectionName(section)}
                 </a>
-                .
               </span>
+              {covers ? "." : ` as ${kind === "news" ? kind : `a ${kind}`}.`}
             </p>
           )}
         </div>

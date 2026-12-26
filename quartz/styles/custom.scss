@@ -332,7 +332,7 @@ strong {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .evidence .field svg {
+  html:not([data-navigated]) .evidence .field svg {
     animation: run 1.3s cubic-bezier(0.3, 0.1, 0.2, 1) both;
   }
 
@@ -643,6 +643,13 @@ code {
       }
     }
   }
+
+  summary {
+    padding: 0.7rem 0;
+    font-weight: 600;
+    color: var(--secondary);
+    cursor: pointer;
+  }
 }
 
 // --- Lists -------------------------------------------------------------------------------------
@@ -876,6 +883,11 @@ code {
 .library {
   padding-top: clamp(3.5rem, 8vw, 7rem);
 
+  & > .link {
+    display: inline-block;
+    margin: 2.5rem var(--gut) 0;
+  }
+
   .label {
     padding: 0 var(--gut);
   }
@@ -887,7 +899,6 @@ code {
   gap: 1rem var(--gap);
   align-items: center;
   padding: 1.75rem var(--gut);
-  transition: padding 0.25s ease;
 
   @for $i from 1 through 5 {
     &:nth-of-type(#{$i}) {
@@ -914,13 +925,69 @@ code {
     color: var(--dark);
   }
 
-  &:hover {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
+  &:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
   }
 
   &:focus-visible {
     outline-offset: -4px;
+  }
+}
+
+// Every note, by section: the library page.
+.library-page article > .link {
+  display: inline-block;
+  margin: 2rem var(--gut) clamp(3rem, 6vw, 5rem);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  gap: 1.5rem var(--gap);
+  padding: 3rem var(--gut);
+
+  @for $i from 1 through 5 {
+    &:nth-of-type(#{$i}) {
+      background: var(--s#{$i});
+    }
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.038em;
+  }
+
+  p {
+    max-width: 32ch;
+    margin: 0;
+    color: var(--dark);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: var(--gap);
+    list-style: none;
+  }
+
+  li {
+    break-inside: avoid;
+    padding: 0.4rem 0;
+    line-height: 1.4;
+  }
+
+  a {
+    color: var(--dark);
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -1072,12 +1139,17 @@ code {
   .briefing,
   .statement,
   .stratum,
+  .shelf,
   .home .lead-text {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .stratum {
     gap: 0.5rem;
+  }
+
+  .shelf ul {
+    columns: 1;
   }
 
   .rail,

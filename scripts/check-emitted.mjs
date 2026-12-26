@@ -17,6 +17,9 @@
  *   (d) the homepage has its lead finding, latest briefing, recent Signal, and
  *       all five library sections (it is assembled from frontmatter, so a bad
  *       field could empty a section without failing the build)
+ *   (e) the library page links every note in its five sections
+ *   (f) no stylesheet animates page scrolling (a reader reported motion sickness:
+ *       it slid the page on every click, including page changes)
  *
  * Run: `node scripts/check-emitted.mjs`  ->  exit 0 clean, exit 1 on any error.
  */
@@ -89,6 +92,23 @@ if (existsSync(home)) {
     if (links(part) < min)
       errors.push(`homepage "${name}" is empty or short (${links(part)} links)`)
   }
+}
+
+const library = join(PUBLIC, "library.html")
+const shelved = existsSync(library) ? readFileSync(library, "utf8") : ""
+for (const section of ["behavior", "evaluate", "build", "models", "research"]) {
+  for (const f of readdirSync(join(PUBLIC, section))) {
+    if (!f.endsWith(".html") || f === "index.html") continue
+    // Alias pages are redirects, not notes.
+    if (readFileSync(join(PUBLIC, section, f), "utf8").includes('http-equiv="refresh"')) continue
+    if (!shelved.includes(`${section}/${f.slice(0, -5)}"`))
+      errors.push(`library page does not list ${section}/${f}`)
+  }
+}
+
+for (const f of readdirSync(PUBLIC).filter((f) => f.endsWith(".css"))) {
+  if (/scroll-behavior:\s*smooth/.test(readFileSync(join(PUBLIC, f), "utf8")))
+    errors.push(`${f}: animated page scrolling is back (scroll-behavior: smooth)`)
 }
 
 if (errors.length) {

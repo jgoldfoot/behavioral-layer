@@ -132,6 +132,9 @@ export function Home({ fileData, allFiles, tree }: QuartzComponentProps) {
             </a>
           )
         })}
+        <a class="link" href="/library">
+          See every note in the library
+        </a>
       </section>
     </div>
   )

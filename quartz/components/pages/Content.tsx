@@ -3,8 +3,10 @@ import { Element, ElementContent, Root } from "hast"
 import { htmlToJsx } from "../../util/jsx"
 import { resolveRelative, simplifySlug } from "../../util/path"
 import { isNote, smart } from "../../util/publication"
+import { QuartzPluginData } from "../../plugins/vfile"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 import { Home } from "./Home"
+import { Library } from "./Library"
 
 export interface Section {
   heading: Element
@@ -93,6 +95,7 @@ export default (() => {
   const Content: QuartzComponent = (props: QuartzComponentProps) => {
     const { fileData, tree, allFiles } = props
     if (fileData.slug === "index") return <Home {...props} />
+    if (fileData.slug === "library") return <Library {...props} />
 
     const fp = fileData.filePath!
     const { intro, sections } = split(tree as Root)
@@ -112,6 +115,13 @@ export default (() => {
         isNote(f) &&
         ((f.links ?? []) as string[]).includes(slug) &&
         !linked.includes(simplifySlug(f.slug!)),
+    )
+    const mention = (f: QuartzPluginData) => (
+      <li>
+        <a href={resolveRelative(fileData.slug!, f.slug!)} class="internal">
+          {smart(f.frontmatter?.title ?? "")}
+        </a>
+      </li>
     )
     const tags = isNote(fileData) ? (fileData.frontmatter?.tags ?? []) : []
 
@@ -187,15 +197,13 @@ export default (() => {
               {mentions.length > 0 && (
                 <>
                   <h2>Mentioned in</h2>
-                  <ul>
-                    {mentions.slice(0, 8).map((f) => (
-                      <li>
-                        <a href={resolveRelative(fileData.slug!, f.slug!)} class="internal">
-                          {smart(f.frontmatter?.title ?? "")}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <ul>{mentions.slice(0, 8).map(mention)}</ul>
+                  {mentions.length > 8 && (
+                    <details>
+                      <summary>Show {mentions.length - 8} more</summary>
+                      <ul>{mentions.slice(8).map(mention)}</ul>
+                    </details>
+                  )}
                 </>
               )}
             </div>

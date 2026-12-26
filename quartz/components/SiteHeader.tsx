@@ -11,7 +11,7 @@ const Search = SearchConstructor()
 export default (() => {
   const SiteHeader: QuartzComponent = (props: QuartzComponentProps) => {
     const section = (props.fileData.slug ?? "").split("/")[0]
-    const inLibrary = (LIBRARY as readonly string[]).includes(section)
+    const inLibrary = section === "library" || (LIBRARY as readonly string[]).includes(section)
     const link = (href: string, label: string, current: boolean) => (
       <a href={href} aria-current={current ? "true" : undefined}>
         {label}
@@ -30,7 +30,7 @@ export default (() => {
         <nav aria-label="Site">
           {link("/briefings/", "Briefings", section === "briefings")}
           {link("/signal/", "Signal", section === "signal")}
-          {link("/#library", "Library", inLibrary)}
+          {link("/library", "Library", inLibrary)}
           {link("/graph", "Map", section === "graph")}
           {link("/about", "About", section === "about")}
         </nav>

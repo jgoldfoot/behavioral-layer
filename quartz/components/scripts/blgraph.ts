@@ -83,6 +83,9 @@ function sectionOf(id: string): string {
   return (BL_SECTIONS as readonly string[]).includes(seg) ? seg : "meta"
 }
 
+// Pages that list or draw the notes rather than being one.
+const UNMAPPED = new Set(["404", "graph", "library"])
+
 export async function loadGraphData(): Promise<BLData> {
   const raw = Object.entries<ContentDetails>(await fetchData)
   const simplify = (slug: string) =>
@@ -90,7 +93,7 @@ export async function loadGraphData(): Promise<BLData> {
   const nodes: BLNode[] = []
   const byId: Record<string, number> = {}
   for (const [slug, d] of raw) {
-    if (slug === "404" || slug === "graph") continue
+    if (UNMAPPED.has(slug)) continue
     const id = simplify(slug)
     byId[id] = nodes.length
     nodes.push({ id, t: d.title ?? id, s: sectionOf(id), deg: 0 })
@@ -98,7 +101,7 @@ export async function loadGraphData(): Promise<BLData> {
   const seen = new Set<string>()
   const edges: [number, number][] = []
   for (const [slug, d] of raw) {
-    if (slug === "404" || slug === "graph") continue
+    if (UNMAPPED.has(slug)) continue
     const a = byId[simplify(slug)]
     for (const l of d.links ?? []) {
       const b = byId[l]
