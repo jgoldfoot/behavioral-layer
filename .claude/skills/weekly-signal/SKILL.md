@@ -40,8 +40,12 @@ waiting, and never end a run with unpublished work.**
   fails, stop and send the failure email: without the list, confidential names could reach a
   public site. This matters before pushing, because a pushed branch is already public.
 - Update `main`. Then look for stranded work: open pull requests, local or remote
-  `research/*` branches not in `main`, uncommitted edits. Finish and publish it in this run.
-  When two batches cover the same source, keep one note.
+  `research/*` branches that never had a pull request, uncommitted edits. Finish and publish it in
+  this run. When two batches cover the same source, keep one note.
+- **A branch whose pull request was merged or closed is finished, whatever git says about its
+  commits.** Merges here are squashed, so old branches always look unmerged, and a closed pull
+  request is a decision not to publish. Never revive either. Check with
+  `gh api "repos/jgoldfoot/behavioral-layer/pulls?state=all&head=jgoldfoot:<branch>"`.
 - Run the linter on `main`. If it is red, making it green is the first job of this run.
 
 ### 2. Re-verify before writing anything new
