@@ -162,7 +162,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   }
 
   const width = graph.offsetWidth
-  const height = Math.max(graph.offsetHeight, 250)
+  // The thumbnail is 160px tall; a 250px floor drew the graph off-center and clipped it.
+  const height = Math.max(graph.offsetHeight, 160)
 
   // we virtualize the simulation and use pixi to actually render it
   const simulation: Simulation<NodeData, LinkData> = forceSimulation<NodeData>(graphData.nodes)

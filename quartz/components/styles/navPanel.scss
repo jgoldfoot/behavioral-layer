@@ -8,6 +8,35 @@
     position: relative;
   }
 
+  // Contain the outline inside the 100vh sidebar so its list scrolls. As plain blocks these
+  // wrappers let an open section run past the footer and stretch the page into empty space.
+  @media all and not ($mobile) {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+
+    .nav-panel-tabs {
+      flex: none;
+    }
+
+    .nav-panel-outline {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .explorer-content {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .explorer-ul {
+      min-height: 0;
+    }
+  }
+
   .nav-panel-tabs {
     display: flex;
     gap: 6px;
