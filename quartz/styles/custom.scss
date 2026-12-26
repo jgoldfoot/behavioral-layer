@@ -1,4 +1,27 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
+
+// The site header is sticky above 800px (56px plus a 1px rule). Everything else that sticks or
+// scrolls into view has to clear it, or the search box and linked headings end up behind it.
+$headerHeight: 57px;
+
+@media all and not ($mobile) {
+  html {
+    scroll-padding-top: calc(#{$headerHeight} + 1.5rem);
+  }
+
+  .page > #quartz-body .sidebar.left {
+    top: $headerHeight;
+    height: calc(100vh - #{$headerHeight});
+  }
+}
+
+@media all and ($desktop) {
+  .page > #quartz-body .sidebar.right {
+    top: $headerHeight;
+    height: calc(100vh - #{$headerHeight});
+  }
+}
 
 // --- Brand match with bimodal.design ---
 // Rounded corners to match bimodal's 0.75rem radius aesthetic.
