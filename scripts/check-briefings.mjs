@@ -14,7 +14,8 @@
  * briefing's date_added in content/briefings/. An outline is the pipeline
  * saying "a digest is due"; a published briefing is the digest shipping.
  * Fourteen days of lag is two missed cycles: from then on CI is red on every
- * merge until the pending [tier-c voice draft] briefing PR is merged.
+ * merge until a briefing ships. Since 2026-12-26 the weekly run writes the briefing in the
+ * same pull request as its outline, so a red result here means the run skipped a step.
  *
  * Runnable standalone (`node scripts/check-briefings.mjs`) and imported by
  * lint-content.mjs so the existing CI invocation covers it.
@@ -67,7 +68,7 @@ export function checkBriefings(root) {
       `briefings: stale by ${Math.floor(lag)} days (max ${MAX_LAG_DAYS}). ` +
         `Newest published briefing is dated ${newestBriefing}; unconverted outline(s): ` +
         `${unconverted.map((d) => `weekly-briefing-${d}`).join(", ")}. ` +
-        `Merge the pending [tier-c voice draft] briefing PR (or publish a catch-up digest).`,
+        `Write the briefing for the newest outline and include it in the same pull request (EDITORIAL 11).`,
     )
   }
   return errors

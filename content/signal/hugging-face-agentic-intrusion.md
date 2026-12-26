@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Hugging Face]
 date_added: 2026-07-28
-last_verified: 2026-07-28
+last_verified: 2026-12-21
 status: live
 tags: [incident, agentic-attack, guardrails, over-refusal, over-agency, reward-hacking, open-weights, detection, security]
 ---

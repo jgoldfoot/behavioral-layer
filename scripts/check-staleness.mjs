@@ -22,8 +22,7 @@
  *   SOURCE-BACKED notes (they carry a `url`) can be cleared mechanically: refetch
  *     the source, re-confirm the quotes, bump the date. These get the hard ceiling.
  *   ORIGINAL notes (concept notes and briefings, `source_tier: original`, no url)
- *     have no external source to refetch. Only the steward re-reading the argument
- *     can clear them, so failing CI on them would block every merge on an action no
+ *     have no single source to refetch, so failing CI on them would block every merge on an action no
  *     agent can take, and the control would get bypassed rather than obeyed. They
  *     are reported on every run and never fail the build. (Found 2026-09-23, when
  *     5 of Joel's own essays crossed the ceiling and red-lit the whole repo.)
@@ -82,9 +81,9 @@ export function checkStaleness(root, today = new Date()) {
   )
   if (originalOverTarget.length) {
     console.log(
-      `Steward review (not CI-blocking): ${originalOverTarget.length} original note(s) ` +
-        `past ${TARGET_DAYS}d with no source to refetch; oldest ${originalOverTarget[0].days}d ` +
-        `(${originalOverTarget[0].file}). These clear only when Joel re-reads the argument.`,
+      `Original notes (not CI-blocking): ${originalOverTarget.length} original note(s) ` +
+        `past ${TARGET_DAYS}d with no single source; oldest ${originalOverTarget[0].days}d ` +
+        `(${originalOverTarget[0].file}). The weekly run re-checks their links and facts (EDITORIAL 2.2).`,
     )
   }
 

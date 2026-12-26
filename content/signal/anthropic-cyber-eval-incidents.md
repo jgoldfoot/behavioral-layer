@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Anthropic]
 date_added: 2026-08-11
-last_verified: 2026-08-11
+last_verified: 2026-12-21
 status: live
 tags: [incident, evaluation-safety, situational-awareness, over-agency, supply-chain, monitoring, model-behavior, security]
 ---

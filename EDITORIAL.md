@@ -49,8 +49,11 @@ the answer is no, it waits.
 2.1 Every resource note records `date_added` and `last_verified` as `YYYY-MM-DD`. **(CI)**
 Both fields are required and must be valid dates.
 
-2.2 `last_verified` means: on this date, a human re-opened the primary source and confirmed
-the note's claims still hold. Update it only when you have actually re-checked.
+2.2 `last_verified` means: on this date, a person or the research pipeline re-opened the
+primary source, read it, and confirmed the note's claims still hold. A redirect, a summary
+of a page, or a search result is not a reading. On original notes, which have no single
+source, it means the inline sources and links were re-checked. Update it only when that
+actually happened; a date bumped on an unread source is a fabricated date.
 
 2.3 A note whose `last_verified` is more than 30 days old is due for reverification. The
 [[dashboard]] surfaces these oldest-first. Reverify, then either bump `last_verified`, or
@@ -201,36 +204,44 @@ primary source inline.
 `noteType: index | structural | home`) are neither type. They are exempt from the
 frontmatter schema, but are still link-checked and house-style-checked.
 
-## 11. Publication tiers (autonomy calibrated to risk)
+## 11. Publication (automated)
 
-11.1 Publication runs on three tiers, applying this site's own doctrine to itself:
-oversight calibrated to risk, autonomy granted in increments, revocable on failure.
+11.1 This site is researched, written, verified, and published by its pipeline on a fixed
+schedule. No step waits for a person. The steward set this on 2026-12-26, replacing the
+tier system of 2026-08-09, under which every briefing and most batches waited for a manual
+merge and the site published nothing from September 23 to December 26. The one exception
+is spending money, which always needs the steward.
 
-11.2 **Tier A -- Signal entries (automated publication with human veto).** A weekly-cadence
-PR may merge without a human click ONLY when every condition holds:
-- the PR was produced by the weekly cadence and touches ONLY `content/signal/` and
-  `outlines/`;
-- every CI gate is green;
-- the PR body records an **independent verification pass**: after drafting, every quote was
-  re-confirmed against a fresh fetch of its primary source;
-- nothing in the batch is steward-adjacent, flagged, or in doubt (clause 11.5);
-- a veto window of at least 48 hours has elapsed since the PR opened, with no hold from the
-  steward (a comment containing "hold" or "veto", or closing the PR);
-- the merge is performed by the designated scheduled merge process. The drafting agent
-  NEVER merges its own proposal, in any tier.
+11.2 A batch publishes only when all of these are true, and publishes itself when they are:
+- every CI gate is green on the exact commit being merged;
+- every new or re-dated note went through `scripts/verify-quotes.py`, and every quotation
+  presented as a source's words was found in that source;
+- a second reading, after drafting, checked each factual claim and scope word (6.4) against
+  freshly fetched text, and the pull request records the result;
+- the change is a pull request, so the record is public even though nobody has to approve it.
 
-11.3 **Tier B -- Resource notes (human merge).** Research, models, evaluate, build, and
-behavior notes publish only on the steward's merge. This is where editorial judgment
-(notability, framing, adjacency) lives, and no mechanical gate substitutes for it.
+11.3 **Leave it out; never leave it waiting.** An item that is unverifiable, in doubt, or
+fails the notability bar (1.6) is dropped from the batch and, if worth another look, logged
+in `outlines/watchlist.md`. The rest of the batch ships. The pipeline never opens a pull
+request that needs someone else to act.
 
-11.4 **Tier C -- The steward's voice (human merge, always).** Briefings and concept notes
-carry the steward's byline. Agents may stage outlines and clearly-marked voice drafts for
-review; only the steward merges them, without exception.
+11.4 **Confidentiality is a filter, not a question.** Items centered on an organization the
+steward may work or consult with are left out. Nothing published states or implies his
+employer, clients, or non-public work. The denylist (4.4) stays in force and fails closed.
 
-11.5 **Demotion is the default.** Any gate failure, any flag, any steward-adjacent
-candidate, any doubt: the batch loses Tier A and waits for a human. When a Tier A
-publication is later found defective, Tier A is suspended entirely until the cause has
-become a clause or a check. Autonomy is granted, not accrued, and it contracts on failure.
+11.5 **Briefings** are written by the pipeline in the steward's voice, and each one says so.
+They use no first-person singular and make no new claim about his experience, history, or
+opinions. The steward's concept notes are his own arguments: the pipeline may correct their
+facts, links, and dates, and may not change what they argue.
 
-11.6 The About page describes the tier system in public. If practice and description ever
-diverge, fixing that divergence outranks publishing anything new.
+11.6 **Defects are corrected in public.** When a published claim is found wrong, the same run
+fixes it with a dated correction in the note, and adds a check or a clause if one would have
+caught it. If a deploy breaks the site, the merge is reverted first and diagnosed second.
+
+11.7 The steward is emailed after every publication with what changed, and whenever a run
+fails to publish. He can revert anything at any time. A scheduled watchdog
+(`.github/workflows/cadence-watch.yml`), independent of the pipeline, raises an issue when
+nothing has been published for ten days, because the long stall was silent.
+
+11.8 The About page describes this process in public. If practice and description diverge,
+fixing that outranks publishing anything new.

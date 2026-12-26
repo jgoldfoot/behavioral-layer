@@ -9,7 +9,7 @@ audience: both
 source_tier: 1
 credit: [OpenAI]
 date_added: 2026-06-24
-last_verified: 2026-08-18
+last_verified: 2026-12-21
 status: live
 tags: [behavioral-contracts, model-behavior, governance, alignment, specification]
 ---
@@ -58,9 +58,17 @@ required shutdown timer to a required ending condition, and expanded relational 
 under 18. See [[openai-model-spec-2026-08-18|the 2026-08-18 revision]] for the detail. Anything built
 against a specific clause should be checked against the current version, as the Caveats above warn.
 
+OpenAI published a further version dated 2026-10-29. This one does reorganize the document, around five
+values: faithfulness to human intent, harm minimization, honesty and transparency, human agency, and care.
+The parts this note recommends borrowing survive. Instructions still carry "different levels of authority,"
+root rules still cannot be overridden, and guideline-level text is still a default. The update adds guidance
+on using context and supporting human agency, and retires most of the detailed style guidance. It also
+softens the autonomy bound again: a scope of autonomy "should include an ending condition," where the August
+version said it must. See OpenAI's [announcement](https://openai.com/index/updated-model-spec/).
+
 ## Source
 
-Primary: [model-spec.openai.com](https://model-spec.openai.com/), which as of this note's last verification serves the version dated August 18, 2026. The December 18, 2025 version this note was originally written against remains hosted at [model-spec.openai.com/2025-12-18.html](https://model-spec.openai.com/2025-12-18.html).
+Primary: [model-spec.openai.com](https://model-spec.openai.com/), which as of this note's last verification serves the [version dated October 29, 2026](https://model-spec.openai.com/2026-10-29.html). The December 18, 2025 version this note was originally written against remains hosted at [model-spec.openai.com/2025-12-18.html](https://model-spec.openai.com/2025-12-18.html).
 
 Context on why the Spec exists and how the lab maintains it: [Inside our approach to the Model Spec](https://openai.com/index/our-approach-to-the-model-spec/).
 
