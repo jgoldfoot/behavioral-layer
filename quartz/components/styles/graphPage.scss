@@ -1,11 +1,65 @@
-// The map fills the page between the top bar and the footer.
+// The galaxy is the page: it fills the window under the top bar, and everything else sits on it.
+@mixin dark-scene {
+  color-scheme: dark;
+  --light: #071713;
+  --moss: #14372f;
+  --lightgray: #2b5147;
+  --gray: #8fab9f;
+  --darkgray: #b9cdc3;
+  --dark: #eff6f0;
+  --secondary: #45dfa4;
+}
+@mixin dark-sections {
+  --behavior: #34d399;
+  --evaluate: #7aa7dd;
+  --build: #a996dd;
+  --models: #d99090;
+  --research: #ddb06a;
+  --signal: #63c6c0;
+  --briefings: #a7b0bd;
+  --meta: #7c8694;
+}
+
 #bl-graph-page {
-  .bl-graph-head {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    padding: 0.5rem var(--gut) 0;
+  --behavior: #059669;
+  --evaluate: #4a7dbd;
+  --build: #8a6fc0;
+  --models: #c05f5f;
+  --research: #c98b3d;
+  --signal: #3aa6a0;
+  --briefings: #8a94a3;
+  --meta: #9ca3af;
+
+  .stage {
+    position: relative;
+    height: calc(100vh - var(--top, 5.5rem));
+    height: calc(100svh - var(--top, 5.5rem));
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--light);
+
+    &:fullscreen {
+      height: 100%;
+    }
+  }
+
+  // The galaxy is a night sky in either theme, so what sits on it is always light on dark.
+  &[data-view="galaxy"] .stage {
+    background: #071713;
+  }
+
+  &[data-view="galaxy"] .over {
+    @include dark-scene;
+    @include dark-sections;
+  }
+
+  canvas {
+    display: block;
+    cursor: grab;
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
   }
 
   button {
@@ -21,170 +75,623 @@
     }
   }
 
-  .bl-graph-seg {
-    display: flex;
-    gap: 1.25rem;
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
 
-    button {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.022em;
-      color: var(--gray);
-
-      &.on {
-        color: var(--dark);
-        box-shadow: inset 0 -3px var(--secondary);
-      }
+  @each $s in behavior, evaluate, build, models, research, signal, briefings, meta {
+    .dot[data-s="#{$s}"] {
+      background: var(--#{$s});
     }
   }
 
-  .bl-graph-spacer {
-    flex: 1;
+  // --- On the galaxy ---
+  .over {
+    position: absolute;
+    inset: 0;
+    color: var(--darkgray);
+    pointer-events: none;
+
+    button,
+    input,
+    #bl-results,
+    .dock {
+      pointer-events: auto;
+    }
+  }
+
+  .side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--gut);
+    display: flex;
+    flex-direction: column;
+    width: clamp(18rem, 24vw, 22rem);
+    padding: 1.25rem 0 1.5rem;
+    isolation: isolate;
+
+    // Stars that drift behind the words fade out instead of crossing them.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 -2.5rem 0 calc(-1 * var(--gut));
+      z-index: -1;
+      background: linear-gradient(to right, var(--light) 86%, transparent);
+      opacity: 0.86;
+    }
+  }
+
+  // Search is the headline of this page, so it is set like one.
+  .find-box {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 3px solid var(--lightgray);
+
+    &:focus-within {
+      border-color: var(--secondary);
+    }
   }
 
   input#bl-graph-q {
-    width: 15rem;
-    flex: 0 1 auto;
-    min-width: 8rem;
-    padding: 0.6rem 0.9rem;
+    flex: 1;
+    min-width: 0;
+    padding: 0.35rem 0 0.5rem;
     border: 0;
     border-radius: 0;
-    background: var(--moss);
+    outline: none;
+    background: none;
     color: var(--dark);
-    font: 500 1rem/1.4 var(--sans);
+    font: 700 1.875rem/1.15 var(--sans);
+    letter-spacing: -0.03em;
 
     &::placeholder {
-      color: var(--darkgray);
+      color: var(--gray);
       opacity: 1;
     }
   }
 
-  .bl-graph-legend {
+  #bl-find-clear {
+    font-weight: 600;
+  }
+
+  #bl-find-status {
+    margin: 0.75rem 0 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  #bl-results {
+    flex: 1;
+    min-height: 0;
+    margin: 0.5rem -0.75rem 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--lightgray) transparent;
+    mask-image: linear-gradient(to top, transparent, #000 2rem);
+    pointer-events: none;
+  }
+
+  &.is-listing #bl-results {
+    pointer-events: auto;
+  }
+
+  .hit {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
-    padding: 0.75rem var(--gut);
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    cursor: pointer;
 
-    .bl-chip {
-      display: inline-flex;
+    .dot {
+      margin-top: 0.42rem;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .hit-title {
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--dark);
+    }
+
+    .hit-text {
+      display: -webkit-box;
+      margin-top: 0.2rem;
+      overflow: hidden;
+      font: 400 0.9375rem/1.42 var(--serif);
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .hit-credit {
+      margin-top: 0.2rem;
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+
+    mark {
+      background: none;
+      color: var(--secondary);
+    }
+
+    &:hover,
+    &.active,
+    &[aria-selected="true"] {
+      background: var(--moss);
+    }
+
+    &.active {
+      box-shadow: inset 3px 0 var(--secondary);
+    }
+  }
+
+  // While results are up, the section counts stay and the rest of the legend makes way for them.
+  @media (min-width: 901px) {
+    &.is-listing .key {
+      display: none;
+    }
+  }
+
+  // --- Legend: what the marks mean, and the switches for them ---
+  .legend {
+    flex: none;
+    padding-top: 1rem;
+    font-weight: 500;
+  }
+
+  #bl-graph-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+
+    button {
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
+      padding: 0.3rem 0;
       font-weight: 500;
-      color: var(--darkgray);
+      text-align: left;
+    }
 
-      &.on {
-        color: var(--dark);
-        box-shadow: inset 0 -2px var(--secondary);
-      }
+    .n {
+      margin-left: auto;
+      color: var(--gray);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &.picking button:not([aria-pressed="true"]),
+    .none {
+      color: var(--gray);
 
       .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        flex: none;
+        opacity: 0.45;
       }
+    }
+
+    button[aria-pressed="true"] {
+      font-weight: 700;
 
       .n {
-        color: var(--gray);
+        color: var(--secondary);
       }
     }
   }
 
-  .bl-graph-canvas-wrap {
-    height: calc(100vh - 230px);
-    height: calc(100svh - 230px);
-    min-height: 440px;
+  .key {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
 
-    canvas {
-      display: block;
-      cursor: grab;
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0;
+      min-height: 2rem;
+    }
+
+    svg {
+      flex: none;
+      color: var(--gray);
+      fill: var(--darkgray);
+    }
+
+    button {
+      padding: 0.3rem 0;
+      font-weight: 600;
+    }
+
+    li > button:only-of-type {
+      margin-left: auto;
+    }
+
+    .names {
+      gap: 1rem;
+
+      span {
+        margin-right: auto;
+      }
+
+      button {
+        color: var(--gray);
+
+        &:hover {
+          color: var(--secondary);
+        }
+
+        &[aria-pressed="true"] {
+          color: var(--dark);
+          box-shadow: inset 0 -2px var(--secondary);
+        }
+      }
     }
   }
 
-  .bl-graph-help {
-    max-width: 75ch;
-    padding: 1rem var(--gut) 0;
+  // --- Camera controls ---
+  .dock {
+    position: absolute;
+    bottom: 1.5rem;
+    left: var(--middle, 62%);
+    display: flex;
+    background: var(--moss);
+    transform: translateX(-50%);
+    white-space: nowrap;
+
+    .set {
+      display: flex;
+      align-items: center;
+      padding: 0 0.5rem;
+    }
+
+    .set + .set {
+      box-shadow: inset 1px 0 var(--light);
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      min-width: 2.5rem;
+      height: 2.75rem;
+      padding: 0 0.6rem;
+      font-weight: 600;
+      touch-action: manipulation;
+      user-select: none;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    [data-drive] {
+      padding: 0;
+      touch-action: none;
+    }
+
+    .seg button {
+      color: var(--darkgray);
+
+      &[aria-pressed="true"] {
+        color: var(--dark);
+        box-shadow: inset 0 -3px var(--secondary);
+      }
+    }
+
+    // "Pause" and "Spin" swap places without moving their neighbors.
+    #bl-spin {
+      min-width: 4.25rem;
+    }
+
+    #bl-zoom {
+      width: 6.5rem;
+      margin: 0 0.25rem;
+      accent-color: var(--secondary);
+    }
+
+    #bl-legend-toggle {
+      display: none;
+    }
+  }
+
+  // The selected note, beside the galaxy. It reuses the article styles at panel size.
+  #bl-note {
+    --gut: 1.75rem;
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: clamp(23rem, 35vw, 34rem);
+    background: var(--light);
+    visibility: hidden;
+    transform: translateX(100%);
+  }
+
+  &.has-note #bl-note {
+    visibility: visible;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #bl-note {
+      transition:
+        transform 0.22s ease-out,
+        visibility 0.22s;
+    }
+  }
+
+  .bl-note-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    padding: 0.6rem var(--gut);
+    background: var(--moss);
+
+    button {
+      font-weight: 600;
+    }
+
+    #bl-note-back {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  #bl-note-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem 0 2.5rem;
+
+    & > p,
+    & > .headline,
+    .bl-linked {
+      margin: 0;
+      padding: 0 var(--gut);
+    }
+
+    .bl-note-section {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .headline {
+      max-width: none;
+      font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+      line-height: 1.06;
+      text-wrap: balance;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .proof {
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    .lead-in {
+      padding-top: 1.5rem;
+    }
+
+    .lede {
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .part,
+    .reads,
+    .essay {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 2.25rem var(--gut) 0;
+    }
+
+    .reads {
+      gap: 2.25rem;
+    }
+
+    .reads h2,
+    .part > h2,
+    .text h2 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .bl-linked {
+    h3 {
+      margin: 2rem 0 0.4rem;
+      font-size: 1.125rem;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    button {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.45rem 0;
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    summary {
+      padding: 0.45rem 0;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+  }
+
+  &.tight .dock #bl-zoom,
+  &.tight .dock #bl-full,
+  &.tighter .dock .turn {
+    display: none;
+  }
+
+  // Mid-size windows: an open note takes the room of the search column.
+  @media (max-width: 1240px) {
+    &.has-note .side {
+      display: none;
+    }
+  }
+
+  // Narrow screens: search on top, controls along the bottom, and the note rises over both.
+  @media (max-width: 374px) {
+    #bl-spin {
+      display: none !important;
+    }
   }
 
   @media (max-width: 900px) {
-    .bl-graph-canvas-wrap {
-      height: calc(100svh - 330px);
+    .stage {
+      min-height: 26rem;
     }
-  }
 
-  @media (max-width: 620px) {
-    .bl-graph-count {
-      display: none;
+    .side {
+      left: 0;
+      width: 100%;
+      padding: 0.5rem 0 3.25rem;
+      z-index: 1;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .find {
+      padding: 0 20px 0.75rem;
     }
 
     input#bl-graph-q {
-      order: 1;
-      width: 100%;
+      font-size: 1.625rem;
     }
 
-    .bl-graph-legend {
-      gap: 0 1.1rem;
+    &.is-listing .side {
+      background: var(--light);
+    }
+
+    &.is-listing:not(.show-legend) .legend,
+    .legend {
+      display: none;
+    }
+
+    &.show-legend .legend {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 3.25rem;
+      left: 0;
+      padding: 1rem 20px;
+      background: var(--moss);
+    }
+
+    #bl-graph-legend button,
+    .key button {
+      padding: 0.6rem 0;
+    }
+
+    #bl-results {
+      margin: 0;
+    }
+
+    .hit {
+      padding: 0.75rem 20px;
+    }
+
+    .dock {
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      justify-content: space-between;
+      transform: none;
+
+      .set {
+        padding: 0;
+      }
+
+      .set + .set {
+        box-shadow: none;
+      }
+
+      padding: 0 calc(20px - 0.35rem);
       font-size: 0.9375rem;
 
-      .bl-chip {
-        padding: 0.35rem 0;
+      button {
+        min-width: 2rem;
+        height: 3.25rem;
+        padding: 0 0.35rem;
       }
+
+      #bl-spin {
+        min-width: 3.25rem;
+      }
+
+      #bl-zoom {
+        display: none;
+      }
+
+      // A finger already turns the view and the browser hides its own bar.
+      .turn,
+      #bl-full {
+        display: none;
+      }
+
+      #bl-legend-toggle {
+        display: grid;
+      }
+    }
+
+    &.has-note .side,
+    &.has-note .dock {
+      display: none;
+    }
+
+    #bl-note {
+      --gut: 20px;
+      z-index: 3;
+      inset: auto 0 0;
+      width: auto;
+      height: 60%;
+      transform: translateY(100%);
+    }
+
+    .bl-linked button {
+      padding: 0.6rem 0;
     }
   }
 }
 
-// Section colors for legend dots, by theme.
-:root[saved-theme="light"] #bl-graph-page .dot,
-#bl-graph-page .dot {
-  &[data-s="behavior"] {
-    background: #059669;
-  }
-  &[data-s="evaluate"] {
-    background: #4a7dbd;
-  }
-  &[data-s="build"] {
-    background: #8a6fc0;
-  }
-  &[data-s="models"] {
-    background: #c05f5f;
-  }
-  &[data-s="research"] {
-    background: #c98b3d;
-  }
-  &[data-s="signal"] {
-    background: #3aa6a0;
-  }
-  &[data-s="briefings"] {
-    background: #8a94a3;
-  }
-  &[data-s="meta"] {
-    background: #9ca3af;
-  }
+:root[saved-theme="dark"] #bl-graph-page {
+  @include dark-sections;
 }
 
-:root[saved-theme="dark"] #bl-graph-page .dot {
-  &[data-s="behavior"] {
-    background: #34d399;
-  }
-  &[data-s="evaluate"] {
-    background: #7aa7dd;
-  }
-  &[data-s="build"] {
-    background: #a996dd;
-  }
-  &[data-s="models"] {
-    background: #d99090;
-  }
-  &[data-s="research"] {
-    background: #ddb06a;
-  }
-  &[data-s="signal"] {
-    background: #63c6c0;
-  }
-  &[data-s="briefings"] {
-    background: #a7b0bd;
-  }
-  &[data-s="meta"] {
-    background: #7c8694;
-  }
+// The top bar belongs to the same night sky.
+:root[saved-theme="dark"] .page:has(#bl-graph-page[data-view="galaxy"]) > header {
+  background: #071713;
 }

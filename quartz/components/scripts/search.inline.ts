@@ -83,6 +83,9 @@ let index = new FlexSearch.Document<Item>({
   },
 })
 
+// The people or lab behind a note are searchable along with its text.
+const searchable = ({ content, credit }: ContentDetails) =>
+  credit ? `${content} Credit: ${credit}.` : content
 const p = new DOMParser()
 const fetchContentCache: Map<FullSlug, Element[]> = new Map()
 const contextWindowWords = 30
@@ -313,7 +316,7 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
       id,
       slug,
       title: searchType === "tags" ? data[slug].title : highlight(term, data[slug].title ?? ""),
-      content: highlight(term, data[slug].content ?? "", true),
+      content: highlight(term, searchable(data[slug]), true),
       tags: highlightTags(term.substring(1), data[slug].tags),
     }
   }
@@ -520,7 +523,7 @@ async function fillDocument(data: ContentIndex) {
         id,
         slug: slug as FullSlug,
         title: fileData.title,
-        content: fileData.content,
+        content: searchable(fileData),
         tags: fileData.tags,
       }),
     )

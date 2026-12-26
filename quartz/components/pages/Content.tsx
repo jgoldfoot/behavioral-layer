@@ -183,8 +183,8 @@ export default (() => {
                   </ul>
                 </>
               )}
-              <a class="link" href={`/graph?from=${encodeURIComponent(slug)}`}>
-                Find this note on the map
+              <a class="link" href={`/graph?note=${encodeURIComponent(slug)}`}>
+                See this note on the map
               </a>
             </div>
             <div class="titles">

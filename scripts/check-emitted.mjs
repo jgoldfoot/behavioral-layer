@@ -18,7 +18,9 @@
  *       all five library sections (it is assembled from frontmatter, so a bad
  *       field could empty a section without failing the build)
  *   (e) the library page links every note in its five sections
- *   (f) no stylesheet animates page scrolling (a reader reported motion sickness:
+ *   (f) the search index credits every note that names a credit, so a search for a
+ *       person or a lab finds their notes
+ *   (g) no stylesheet animates page scrolling (a reader reported motion sickness:
  *       it slid the page on every click, including page changes)
  *
  * Run: `node scripts/check-emitted.mjs`  ->  exit 0 clean, exit 1 on any error.
@@ -93,6 +95,15 @@ if (existsSync(home)) {
       errors.push(`homepage "${name}" is empty or short (${links(part)} links)`)
   }
 }
+
+const indexFile = join(PUBLIC, "static", "contentIndex.json")
+const searchIndex = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) : {}
+for (const [slug, note] of Object.entries(searchIndex)) {
+  const source = readFileSync(join("content", note.filePath), "utf8")
+  if (/^credit:\s*\S/m.test(source.split(/^---$/m)[1] ?? "") && !note.credit)
+    errors.push(`search index has no credit for ${slug}, so searching its author finds nothing`)
+}
+if (!Object.keys(searchIndex).length) errors.push("search index is missing or empty")
 
 const library = join(PUBLIC, "library.html")
 const shelved = existsSync(library) ? readFileSync(library, "utf8") : ""

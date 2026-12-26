@@ -6,6 +6,7 @@ import { QuartzEmitterPlugin } from "../types"
 import { toHtml } from "hast-util-to-html"
 import { write } from "./helpers"
 import { i18n } from "../../i18n"
+import { creditOf } from "../../util/publication"
 
 export type ContentIndexMap = Map<FullSlug, ContentDetails>
 export type ContentDetails = {
@@ -14,6 +15,9 @@ export type ContentDetails = {
   title: string
   links: SimpleSlug[]
   tags: string[]
+  /** Who the note credits, and its type, so search can find a note by either. */
+  credit?: string
+  type?: string
   content: string
   richContent?: string
   date?: Date
@@ -101,9 +105,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
         // Sitemap lastmod wants the last change; the feed wants the publish date, and only
         // for notes that have one, so index pages and About never appear as news.
         const date = file.data.dates?.modified ?? new Date()
-        const published = file.data.frontmatter?.published
-          ? file.data.dates?.published
-          : undefined
+        const published = file.data.frontmatter?.published ? file.data.dates?.published : undefined
         if (opts?.includeEmptyFiles || (file.data.text && file.data.text !== "")) {
           linkIndex.set(slug, {
             slug,
@@ -111,6 +113,8 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
             title: file.data.frontmatter?.title!,
             links: file.data.links ?? [],
             tags: file.data.frontmatter?.tags ?? [],
+            credit: creditOf(file.data) || undefined,
+            type: file.data.frontmatter?.type as string | undefined,
             content: file.data.text ?? "",
             richContent: opts?.rssFullHtml
               ? escapeHTML(toHtml(tree as Root, { allowDangerousHtml: true }))
