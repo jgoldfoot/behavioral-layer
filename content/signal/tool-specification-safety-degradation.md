@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Pan et al. (Beijing University of Posts and Telecommunications, Beihang University, Tsinghua University)]
 date_added: 2026-08-03
-last_verified: 2026-08-03
+last_verified: 2026-12-21
 status: live
 tags: [agent-safety, tool-use, refusal, prompt-injection, interpretability, guardrails]
 ---

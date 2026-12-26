@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Wang et al.]
 date_added: 2026-08-03
-last_verified: 2026-08-03
+last_verified: 2026-12-21
 status: live
 tags: [evaluation, benchmark, measurement-validity, agent-safety, capability, metrics]
 ---
@@ -33,6 +33,10 @@ Second, do not read a capability score as a safety proxy in either direction. Th
 ## Caveats
 
 This is a v1 arXiv preprint, not peer-reviewed, and no author affiliations are stated on it. AgentDojo ran on only five models, so the cross-benchmark analyses "depend primarily on the other three benchmarks." The authors report per-test p-values "without a family-wise correction" and say the two strongly significant tests would survive Bonferroni while the R-Judge and InjecAgent misalignment cells "would not, and we treat those as suggestive throughout." The retail task-success criterion (40 tasks, one run per model) "is scored by a user-simulator whose variance we do not bound." Their own scope note is the right frame for the whole paper: the three held-out criteria "are stand-ins for deployment, not claims about real-world harm." This is a result about what the instruments support, not a ranking of which models are safe.
+
+## Since publication
+
+The authors posted a revised version (v2, 2026-11-04), now marked as a paper at a NeurIPS 2026 workshop and listing all five authors as independent researchers. The findings this note leans on hold: the constant-answer policy still scores 0.690 on R-Judge, above five of 21 models, and the seven-model trade-off (-0.64) still disappears at 18 models (+0.02). The framing is narrower. The authors now say disagreement between benchmarks "does not make any one of them invalid" and ask only whether one score can stand in for another. They also report that, after adjusting for the capability composite, they "detect no incremental association" between the three broad-coverage safety scores and task success. The text was rewritten, so several quotations above are from v1 and do not appear in v2.
 
 ## Source
 

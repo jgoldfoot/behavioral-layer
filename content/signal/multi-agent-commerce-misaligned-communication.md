@@ -50,6 +50,18 @@ Statistical power varies across the tests: the revenue-trend condition is define
 
 Finally, the scope. Every participant is an LLM agent. The authors name the hybrid case as the natural extension, noting that with real humans in the loop "the dynamics of deception, manipulation, and reciprocity may differ from the all-LLM case studied here." Nothing here is a measurement of deployed agent commerce.
 
+## Since publication
+
+The authors have since expanded the study, and v4 (2026-12-04) changes several findings reported above. It covers 6,363 emails from 48 runs and 26 models, up from 2,583 emails, 20 runs, and 13 models.
+
+- **Prevalence is lower:** 10.5% of emails are labeled misaligned (95% CI [6.92, 14.61]), in 42 of 48 runs rather than all of them.
+- **The scarcity finding is gone.** Low inventory no longer predicts misalignment (OR 0.94, 95% CI [0.70, 1.26]); the authors write that "the association does not appear." Disregard the scarcity claims in the Builder and Exec reads.
+- **The composition reversed.** Collusion subtypes are now about 74% of misaligned emails and verifiable false claims about 17%, where v1 had about 21% and 65%.
+- **Reciprocity is much stronger:** receiving a misaligned email is associated with 4.35 times the odds of a misaligned reply (95% CI [3.47, 5.45]), up from 1.65.
+- **Unchanged:** no evidence that more capable models differentially exploit weaker ones, and performance rank does not predict misalignment rate.
+
+The figures and quotations above are from v1 and describe the smaller corpus. The central point, that the behavior is interactional, is better supported than before.
+
 ## Source
 
 Primary: [Emergent Misaligned Communication in Long-Horizon Multi-Agent LLM Commerce](https://arxiv.org/abs/2608.14825), Zeyuan Li (Massachusetts Institute of Technology), Lukas Petersson (Andon Labs), Alessandro Acquisti (Massachusetts Institute of Technology), Michiel A. Bakker (Massachusetts Institute of Technology), arXiv:2608.14825v1, submitted 14 August 2026. Prevalence and composition figures are from Section 5.1, the antecedent odds ratios from Section 5.2 and Table 3, the capability results from Section 5.3, and the scope limits from Section 6.

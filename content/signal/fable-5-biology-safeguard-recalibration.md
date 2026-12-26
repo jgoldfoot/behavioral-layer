@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Anthropic]
 date_added: 2026-08-09
-last_verified: 2026-08-09
+last_verified: 2026-12-21
 status: live
 tags: [guardrails, over-refusal, safety-classifier, deployment, model-routing, false-positives]
 ---

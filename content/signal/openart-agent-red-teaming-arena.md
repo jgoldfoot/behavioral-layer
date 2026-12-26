@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Chen et al. (Fudan University, Shanghai Artificial Intelligence Laboratory, XSafeAI)]
 date_added: 2026-08-09
-last_verified: 2026-08-09
+last_verified: 2026-12-21
 status: live
 tags: [red-teaming, evaluation, agent-harness, benchmark, stateful-environments, attack-surface]
 ---
@@ -39,6 +39,10 @@ Treat the 85.0% as what it is: an attack success rate produced by the authors' o
 ## Caveats
 
 This is a v1 arXiv preprint and has not been peer reviewed. The arena, the attack, and the grading are all the same group's, so the headline attack success rate is self-evaluated, and the paper is a red-teaming contribution rather than a defense: no mitigation is validated. The 7.6% variance-explained figure is the paper's strongest claim for the site's thesis and also its most fragile, since it is an observational decomposition across configurations the authors chose, with the authors themselves stating only that runtime implementation "plays a significant role" rather than asserting a causal estimate. Scenario validation, task realism, and the strictness of the success criterion are internal to the arena and not independently checked. Two of the three affiliations are the same lab ecosystem, and the work was done in part during an internship there, so independent replication on this arena does not yet exist.
+
+## Since publication
+
+The authors posted a revised version (v2, 2026-09-29). The headline figures are unchanged: 85.0% pooled attack success, the 1.8 to 2.7% and 17.2 to 17.6% complexity comparison, and the 7.6% attributed to target-agent identity. The abstract was rewritten, so the quotations above are from v1. One wording change matters. Where v1 said the result was "suggesting that runtime implementation plays a significant role in agent safety," v2 says it is "demonstrating that runtime implementation is itself a consequential factor in agent safety." The figure behind the claim did not change, so the caution in the Caveats still applies.
 
 ## Source
 

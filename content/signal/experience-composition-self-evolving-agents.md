@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Yan et al. (Beihang University, Beijing Academy of Artificial Intelligence, Beijing University of Posts and Telecommunications)]
 date_added: 2026-08-09
-last_verified: 2026-08-09
+last_verified: 2026-12-21
 status: live
 tags: [agent-memory, self-evolving-agents, jailbreak, safety-boundary, attack-surface, persistence]
 ---
