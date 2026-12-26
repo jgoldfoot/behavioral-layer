@@ -8,6 +8,7 @@ credit: [Joel Goldfoot]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+covers: 2026-10-01/2026-10-15
 tags: [briefing, behavioral-layer, multi-agent, monitorability, oversight, regulation]
 ---
 

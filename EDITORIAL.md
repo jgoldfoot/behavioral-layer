@@ -173,6 +173,18 @@ the note's own author on concept notes. **(CI)** It is required on every note ex
 genuinely originated, name the lineage where a note builds on prior work, and never claim a
 whole field.
 
+7.6 The homepage lays itself out from three optional frontmatter fields. They restate a note
+where most readers will meet it, so they may not say more than the note does. **(CI)**
+- `lead`: marks a note as the homepage's lead finding. `date` is the day it was chosen (the
+  latest wins); `headline` is the note's title in sentence case, word for word; `summary` is
+  one or two sentences, checked like any other claim and carrying the finding's main limit.
+- `figure`: draws one mark per case, for a finding that is a count of cases with a known
+  share. `total`, `percent`, `hit` and `miss` (the two labels), and `steps`, each a `value`
+  and a `text`. Every number must appear in the note. Use it only when the count is the
+  finding. Most leads have none, and the headline carries the page.
+- `covers`: `YYYY-MM-DD/YYYY-MM-DD` on a digest, the period it covers. Briefings are ordered
+  and dated by it, because a digest can publish long after the weeks it describes.
+
 ## 8. What CI does not check
 
 8.1 CI verifies structure, required fields, link integrity, the em-dash ban, and the

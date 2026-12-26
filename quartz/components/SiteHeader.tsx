@@ -1,38 +1,51 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import DarkmodeConstructor from "./Darkmode"
-import styles from "./styles/siteHeader.scss"
-import { concatenateResources } from "../util/resources"
-import { classNames } from "../util/lang"
+import SearchConstructor from "./Search"
+import { LIBRARY } from "../util/publication"
 
 const Darkmode = DarkmodeConstructor()
+const Search = SearchConstructor()
 
-// The site-level top bar: the layer mark (three bars, the middle one the accent:
-// capability below, trust above, the behavioral layer between), the wordmark, and
-// a short ranked nav (Briefings, Map, About, RSS) plus the theme toggle.
+// The top bar: the layer mark (three bars, the middle one lit: the behavioral layer between
+// capability and trust), the name, five destinations, search, and the theme switch.
 export default (() => {
   const SiteHeader: QuartzComponent = (props: QuartzComponentProps) => {
+    const section = (props.fileData.slug ?? "").split("/")[0]
+    const inLibrary = (LIBRARY as readonly string[]).includes(section)
+    const link = (href: string, label: string, current: boolean) => (
+      <a href={href} aria-current={current ? "true" : undefined}>
+        {label}
+      </a>
+    )
     return (
-      <div class={classNames(props.displayClass, "site-header")}>
-        <a href="/" class="site-header-brand">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <rect x="2" y="2.5" width="16" height="3.6" rx="1.8" class="layer-bar-outer" />
-            <rect x="2" y="8.2" width="16" height="3.6" rx="1.8" class="layer-bar-mid" />
-            <rect x="2" y="13.9" width="16" height="3.6" rx="1.8" class="layer-bar-outer" />
+      <div class="site-header">
+        <a class="brand" href="/">
+          <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true">
+            <rect width="24" height="5" />
+            <rect y="8.5" width="24" height="5" />
+            <rect y="17" width="24" height="5" />
           </svg>
-          <span>{props.cfg.pageTitle}</span>
+          {props.cfg.pageTitle}
         </a>
-        <nav class="site-header-nav" aria-label="Site">
-          <a href="/briefings/">Briefings</a>
-          <a href="/graph">Map</a>
-          <a href="/about">About</a>
-          <a href="/index.xml">RSS</a>
-          <Darkmode {...props} />
+        <nav aria-label="Site">
+          {link("/briefings/", "Briefings", section === "briefings")}
+          {link("/signal/", "Signal", section === "signal")}
+          {link("/#library", "Library", inLibrary)}
+          {link("/graph", "Map", section === "graph")}
+          {link("/about", "About", section === "about")}
         </nav>
+        <Search {...props} />
+        {/* The theme script binds to the class; CSS shows the theme you would switch to. */}
+        <button class="darkmode" type="button">
+          <span class="to-light">Light</span>
+          <span class="to-dark">Dark</span>
+        </button>
       </div>
     )
   }
 
-  SiteHeader.css = concatenateResources(styles, Darkmode.css)
+  SiteHeader.css = Search.css
   SiteHeader.beforeDOMLoaded = Darkmode.beforeDOMLoaded
+  SiteHeader.afterDOMLoaded = Search.afterDOMLoaded
   return SiteHeader
 }) satisfies QuartzComponentConstructor

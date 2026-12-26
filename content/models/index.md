@@ -1,6 +1,7 @@
 ---
 title: Models
 description: "Frontier models read through the agent-behavior lens: tool use, instruction-following, refusal, long-horizon reliability, and the behavioral guarantees their makers document. Not a leaderboard."
+tagline: Frontier models, read for how they behave.
 noteType: index
 section: models
 tags:

@@ -24,34 +24,37 @@ const config: QuartzConfig = {
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
-      // Brand match with bimodal.design: Inter + Fira Code, emerald-green accent.
+      // Schibsted Grotesk (drawn for a news publisher) for headlines and interface, Literata
+      // (drawn for long reading on screens) for the writing itself.
       typography: {
-        header: "Inter",
-        body: "Inter",
+        header: { name: "Schibsted Grotesk", weights: [400, 500, 600, 700] },
+        body: { name: "Literata", weights: [400, 500], includeItalic: true, opticalSize: "7..72" },
         code: "Fira Code",
       },
+      // Deep green ground, one signal green, and an ember used only for "not stopped" in evidence
+      // figures. The extra tones (bands, ember) are defined in quartz/styles/custom.scss.
       colors: {
         lightMode: {
-          light: "#ffffff",
-          lightgray: "#e5e7eb",
-          gray: "#9ca3af",
-          darkgray: "#3a3f4b",
-          dark: "#1f2937",
-          secondary: "#059669",
-          tertiary: "#42b883",
-          highlight: "rgba(58, 63, 75, 0.06)",
-          textHighlight: "#fff23688",
+          light: "#eff5f0",
+          lightgray: "#bcd0c5",
+          gray: "#5b736a",
+          darkgray: "#35524a",
+          dark: "#0c2a23",
+          secondary: "#0a7650",
+          tertiary: "#075a3d",
+          highlight: "rgba(10, 118, 80, 0.09)",
+          textHighlight: "#ffe08a",
         },
         darkMode: {
-          light: "#1a1a1a",
-          lightgray: "#333333",
-          gray: "#525a66",
-          darkgray: "#d1d5db",
-          dark: "#f5f5f4",
-          secondary: "#34d399",
-          tertiary: "#42d392",
-          highlight: "rgba(235, 235, 245, 0.06)",
-          textHighlight: "#b3aa0288",
+          light: "#0d2823",
+          lightgray: "#2b5147",
+          gray: "#8fab9f",
+          darkgray: "#b9cdc3",
+          dark: "#eff6f0",
+          secondary: "#45dfa4",
+          tertiary: "#8ff0cb",
+          highlight: "rgba(69, 223, 164, 0.1)",
+          textHighlight: "#6b5a12",
         },
       },
     },
@@ -97,7 +100,7 @@ const config: QuartzConfig = {
       // GEO: the full corpus as one markdown document at /llms-full.txt.
       Plugin.LlmsFullTxt(),
       // Comment out CustomOgImages to speed up build time
-      Plugin.CustomOgImages(),
+      Plugin.CustomOgImages({ colorScheme: "darkMode" }),
     ],
   },
 }

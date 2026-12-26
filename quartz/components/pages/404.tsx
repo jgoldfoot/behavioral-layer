@@ -1,18 +1,18 @@
-import { i18n } from "../../i18n"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 
-const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
-  // If baseUrl contains a pathname after the domain, use this as the home link
-  const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
-  const baseDir = url.pathname
-
-  return (
-    <article class="popover-hint">
-      <h1>404</h1>
-      <p>{i18n(cfg.locale).pages.error.notFound}</p>
-      <a href={baseDir}>{i18n(cfg.locale).pages.error.home}</a>
-    </article>
-  )
-}
+const NotFound: QuartzComponent = (_props: QuartzComponentProps) => (
+  <article class="popover-hint">
+    <div class="page-head">
+      <h1 class="headline">There is no page here.</h1>
+      <p class="proof">
+        The address may have changed. Search the site, or go to the{" "}
+        <a class="link" href="/">
+          homepage
+        </a>
+        .
+      </p>
+    </div>
+  </article>
+)
 
 export default (() => NotFound) satisfies QuartzComponentConstructor

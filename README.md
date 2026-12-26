@@ -65,7 +65,7 @@ scripts/            guardrail scripts: content linter, denylist check (fails clo
 .editorial/         forbidden-term guardrail config (real list is never committed)
 .github/workflows/  CI (runs the guardrails and the build on every PR and push to main)
 quartz.config.ts    site configuration (title, plugins)
-quartz.layout.ts    page layout (header, nav panel, graph, provenance)
+quartz.layout.ts    page layout (top bar, page heading, footer)
 EDITORIAL.md        the content behavioral contract: the governing standard
 ```
 

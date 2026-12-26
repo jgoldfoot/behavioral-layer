@@ -11,14 +11,7 @@ export default (() => {
     return (
       <div id="bl-graph-page">
         <div class="bl-graph-head">
-          <span class="bl-graph-title">
-            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
-              <rect x="2" y="2.5" width="16" height="3.6" rx="1.8" class="layer-bar-outer" />
-              <rect x="2" y="8.2" width="16" height="3.6" rx="1.8" class="layer-bar-mid" />
-              <rect x="2" y="13.9" width="16" height="3.6" rx="1.8" class="layer-bar-outer" />
-            </svg>
-            Site graph
-          </span>
+          <h1 class="sr-only">Map of the site</h1>
           <div class="bl-graph-seg" role="tablist" aria-label="Graph view">
             <button data-view="map" role="tab">
               Map
@@ -35,9 +28,8 @@ export default (() => {
             placeholder="Find a note"
             aria-label="Find a note in the map"
           />
-          <span class="bl-graph-esc">esc</span>
-          <button id="bl-graph-close" aria-label="Back to the page you came from" title="Back">
-            ✕
+          <button id="bl-graph-close" title="Or press Esc">
+            Back
           </button>
         </div>
         <div
@@ -50,8 +42,9 @@ export default (() => {
           <canvas id="bl-graph-canvas" aria-label="Map of every note on the site"></canvas>
         </div>
         <div class="bl-graph-help">
-          node size = how linked a note is · ◉ = where you came from · galaxy: click a star to fly
-          to it, click it again to open it, click the void to fly home
+          The larger the dot, the more notes link to it. A ring marks the note you came from. In
+          Galaxy, click a star to fly to it, click it again to open it, and click empty space to fly
+          back out.
         </div>
       </div>
     )

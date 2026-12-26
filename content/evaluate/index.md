@@ -1,6 +1,7 @@
 ---
 title: Evaluate
 description: "Evals, benchmarks, observability, and red-teaming for agent behavior: how to measure whether an agent escalates, discloses, and recovers correctly, not just its raw capability."
+tagline: How to find out whether it does.
 noteType: index
 section: evaluate
 tags:

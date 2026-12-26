@@ -227,6 +227,58 @@ for (const file of files) {
         typeof c === "string" || (Array.isArray(c) && c.every((x) => typeof x === "string"))
       if (!wellFormed) err(file, `credit must be a string or a list of strings`)
     }
+    // Presentation fields that reach the front page (clause 7.6). They restate the note, so they
+    // are checked against it: a headline is the title in sentence case, and every number in an
+    // evidence figure appears in the body.
+    const plain = (s) =>
+      String(s)
+        .toLowerCase()
+        .replace(/[\u2018\u2019]/g, "'")
+        .trim()
+    if (data.lead !== undefined) {
+      const { date, headline } = data.lead ?? {}
+      const iso = date instanceof Date ? date.toISOString().slice(0, 10) : String(date ?? "")
+      if (!DATE_RE.test(iso)) err(file, `lead.date must be YYYY-MM-DD (clause 7.6)`)
+      if (headline && plain(headline) !== plain(data.title)) {
+        err(file, `lead.headline must be the title in sentence case, nothing more (clause 7.6)`)
+      }
+    }
+    if (data.figure !== undefined) {
+      const f = data.figure ?? {}
+      const steps = Array.isArray(f.steps) ? f.steps : []
+      const shaped =
+        Number.isInteger(f.total) &&
+        f.total > 0 &&
+        f.percent >= 0 &&
+        f.percent <= 100 &&
+        f.hit &&
+        f.miss &&
+        steps.length > 0 &&
+        steps.every((s) => Number.isInteger(s?.value) && s.value >= 0 && s.text)
+      if (!shaped) {
+        err(file, `figure needs total, percent, hit, miss, and steps of value + text (clause 7.6)`)
+      } else {
+        const digits = body.replace(/(\d),(?=\d{3})/g, "$1")
+        const has = (n) =>
+          new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(digits)
+        for (const n of [f.total, ...steps.map((s) => s.value)]) {
+          if (n === 0 ? !/\b(none|no|zero|0)\b/i.test(body) : !has(n)) {
+            err(file, `figure number ${n} does not appear in the note (clause 7.6)`)
+          }
+        }
+        if (!has(f.percent) || !digits.includes(`${f.percent}%`)) {
+          err(file, `figure percent ${f.percent}% does not appear in the note (clause 7.6)`)
+        }
+      }
+    }
+    if (data.covers !== undefined) {
+      const [from, to] = String(data.covers).split("/")
+      if (!DATE_RE.test(from ?? "") || !DATE_RE.test(to ?? "") || from > to) {
+        err(file, `covers must be YYYY-MM-DD/YYYY-MM-DD, earliest first (clause 7.6)`)
+      }
+    } else if (data.section === "briefings" && /^This digest covers/m.test(body)) {
+      err(file, `a digest needs "covers: from/to" so the site can order and date it (clause 7.6)`)
+    }
     // superseded lifecycle
     if (String(data.status) === "superseded") {
       const sb = data.superseded_by

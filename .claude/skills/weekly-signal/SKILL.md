@@ -80,7 +80,16 @@ waiting, and never end a run with unpublished work.**
   three most recent briefings if it is unavailable). No first-person singular, no new claim about
   Joel, no clause counts, every fact from a verified note, and this closing line:
   `*Written by this site's research pipeline in its editor's voice and published automatically. [[about|How this site is made]].*`
-- House style: no em-dashes, American spelling, piped wikilinks.
+- The briefing's frontmatter carries `covers: <first day>/<last day>` of the period it covers.
+- **Choose the homepage lead**, every run that adds Signal: the entry a stranger would most want
+  to read. On that note add `lead:` with `date` (today), `headline` (the title in sentence case,
+  same words), and `summary` (one or two plain sentences that include the main limit). Remove
+  `lead` from older notes. If the finding is a count of cases with a known share stopped, passed
+  or failed, add `figure:` too; `content/signal/metr-anthropic-control-assessment.md` is the
+  model. Otherwise leave it out. Rules: EDITORIAL 7.6. Everything else on the homepage fills
+  itself in.
+- House style: no em-dashes, American spelling, piped wikilinks. In sentences write dates out
+  ("On December 22, METR published"), not as 2026-12-22.
 - If nothing clears the bar, publish the re-verification work alone and say so.
 
 ### 5. Verify (this replaces human review, so it is the job, not a formality)
@@ -88,7 +97,7 @@ waiting, and never end a run with unpublished work.**
   site's own illustrative phrase, or it gets fixed or cut.
 - Then a separate pass: with the source text open, try to prove each factual sentence wrong.
   Check numbers, scope words, and hedges (EDITORIAL 6.4). Cut what does not survive.
-- Check the briefing against the notes the same way.
+- Check the briefing, and the lead's headline, summary and figure, against the notes the same way.
 
 ### 6. Confidentiality filter
 Leave out anything centered on an organization Joel may work or consult with, including

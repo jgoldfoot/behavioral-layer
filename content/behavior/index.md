@@ -1,6 +1,7 @@
 ---
 title: Behavior
 description: "The behavioral layer itself: contracts, guardrails, escalation, failure and repair, confidence, and disclosure. The rules and recovery paths that decide whether an agent is trustworthy in use."
+tagline: What an agent should do, and how it says what it is doing.
 noteType: index
 section: behavior
 tags:

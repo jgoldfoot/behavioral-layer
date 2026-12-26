@@ -19,7 +19,7 @@ import Search from "./Search"
 import Footer from "./Footer"
 import StewardFooter from "./StewardFooter"
 import SiteHeader from "./SiteHeader"
-import Provenance from "./Provenance"
+import PageHead from "./PageHead"
 import NavPanel from "./NavPanel"
 import DesktopOnly from "./DesktopOnly"
 import MobileOnly from "./MobileOnly"
@@ -49,7 +49,7 @@ export {
   Footer,
   StewardFooter,
   SiteHeader,
-  Provenance,
+  PageHead,
   NavPanel,
   DesktopOnly,
   MobileOnly,

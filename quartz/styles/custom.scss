@@ -1,57 +1,1149 @@
 @use "./base.scss";
-@use "./variables.scss" as *;
 
-// The site header is sticky above 800px (56px plus a 1px rule). Everything else that sticks or
-// scrolls into view has to clear it, or the search box and linked headings end up behind it.
-$headerHeight: 57px;
+// The Behavioral Layer. Two typefaces with separate jobs: the grotesk says what something is, the
+// serif is for reading. Pages are full-width strata of one green ground; there are no cards, no
+// side panels, and no borders where a change of tone will do.
 
-@media all and not ($mobile) {
-  html {
-    scroll-padding-top: calc(#{$headerHeight} + 1.5rem);
-  }
+:root {
+  color-scheme: light;
+  --deep: #e2ece5;
+  --moss: #dbe8e0;
+  --ember: #d4501b;
+  --on-signal: #ffffff;
+  --s1: #e3ede6;
+  --s2: #d6e5dc;
+  --s3: #c8dcd1;
+  --s4: #bad3c6;
+  --s5: #acc9ba;
+  --sans: var(--headerFont);
+  --serif: var(--bodyFont);
+  // Side margin: fluid, then whatever keeps the content within 1440px on wide screens.
+  --gut: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 1440px) / 2));
+  --gap: clamp(1.5rem, 4vw, 4rem);
+}
 
-  .page > #quartz-body .sidebar.left {
-    top: $headerHeight;
-    height: calc(100vh - #{$headerHeight});
+:root[saved-theme="dark"] {
+  color-scheme: dark;
+  --deep: #091e1a;
+  --moss: #14372f;
+  --ember: #ff8c5f;
+  --on-signal: #08251d;
+  --s1: #12332c;
+  --s2: #174036;
+  --s3: #1d4d41;
+  --s4: #245b4d;
+  --s5: #2b6959;
+}
+
+body {
+  font: 400 1.0625rem/1.55 var(--sans);
+  color: var(--darkgray);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--dark);
+  text-wrap: balance;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+// --- Links -------------------------------------------------------------------------------------
+// In running text a link is ink with a signal underline, so a paragraph full of links stays
+// readable. Lists and navigation need no underline until pointed at.
+.link,
+.text a:not([role="anchor"]),
+.lede a,
+.source-text a,
+.statement a {
+  color: var(--dark);
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+
+  &:hover {
+    color: var(--secondary);
   }
 }
 
-@media all and ($desktop) {
-  .page > #quartz-body .sidebar.right {
-    top: $headerHeight;
-    height: calc(100vh - #{$headerHeight});
+.link {
+  font: 600 1.0625rem/1.4 var(--sans);
+}
+
+// Links that stand alone get a full-height touch target.
+.home .link,
+.more .link {
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.external-icon {
+  display: none;
+}
+
+// --- Top bar -----------------------------------------------------------------------------------
+.page > header {
+  display: block;
+  margin: 0;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.25rem var(--gut);
+  font-weight: 500;
+  color: var(--dark);
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-right: auto;
+    padding: 0.65rem 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+
+    rect {
+      fill: var(--dark);
+
+      &:nth-child(2) {
+        fill: var(--secondary);
+      }
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  nav a,
+  button {
+    padding: 0.65rem 0;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--secondary);
+    }
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .search {
+    min-width: 0;
+    flex: none;
+
+    & > .search-button {
+      height: auto;
+      width: auto;
+      padding: 0.65rem 0;
+      border: 0;
+
+      svg {
+        display: none;
+      }
+
+      p {
+        margin: 0;
+        color: inherit;
+      }
+    }
   }
 }
 
-// --- Brand match with bimodal.design ---
-// Rounded corners to match bimodal's 0.75rem radius aesthetic.
-pre,
-.callout,
-article img {
-  border-radius: 0.75rem;
+:root[saved-theme="dark"] .to-dark,
+:root[saved-theme="light"] .to-light {
+  display: none;
+}
+
+// --- Headlines ---------------------------------------------------------------------------------
+.page-head {
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--gut) clamp(2rem, 4vw, 3.5rem);
+}
+
+.headline {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.036em;
+
+  &.long {
+    max-width: 28ch;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    line-height: 1.04;
+  }
+
+  span {
+    display: block;
+    text-wrap: balance;
+  }
+}
+
+.home .headline {
+  max-width: 22ch;
+  font-size: clamp(2.2rem, 6.1vw, 5.9rem);
+  line-height: 0.99;
+
+  &.long {
+    max-width: 26ch;
+    font-size: clamp(2.1rem, 5vw, 4.6rem);
+  }
+}
+
+.proof {
+  max-width: 70ch;
+  margin: clamp(1.5rem, 2.5vw, 2.25rem) 0 0;
+  text-wrap: pretty;
+  font-size: 1.125rem;
+
+  .link {
+    font-size: inherit;
+  }
+}
+
+// --- Evidence figure ---------------------------------------------------------------------------
+.evidence {
+  margin: 0;
+
+  .field {
+    background: var(--deep);
+    padding: clamp(1.25rem, 2.4vw, 2.25rem) 0;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .hit {
+    fill: var(--secondary);
+  }
+
+  .miss {
+    fill: var(--ember);
+  }
+
+  .field-narrow {
+    display: none !important;
+  }
+
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2rem var(--gap);
+    padding: 1.75rem var(--gut) 0;
+  }
+
+  .tier {
+    b {
+      display: block;
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--dark);
+    }
+
+    p {
+      max-width: 30ch;
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    margin-bottom: 1rem;
+
+    svg {
+      height: 26px;
+      width: auto;
+      fill: var(--dark);
+    }
+
+    .none {
+      width: 100%;
+      max-width: 200px;
+      height: 26px;
+      border: 1.5px dashed var(--gray);
+    }
+  }
+
+  .key {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--dark);
+
+    span::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 20px;
+      margin-right: 0.5rem;
+      vertical-align: -4px;
+      background: var(--secondary);
+    }
+
+    .key-miss::before {
+      background: var(--ember);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .evidence .field svg {
+    animation: run 1.3s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+  }
+
+  @keyframes run {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+// --- Reading -----------------------------------------------------------------------------------
+.text {
+  max-width: 36em;
+  font: 400 1.125rem/1.68 var(--serif);
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
+
+  p,
+  ul,
+  ol,
+  pre,
+  blockquote,
+  .table-container {
+    margin: 1.15em 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.2em;
+  }
+
+  li {
+    margin: 0.7em 0;
+
+    &::marker {
+      color: var(--secondary);
+    }
+  }
+
+  h2 {
+    margin: 2.2em 0 0.6em;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.026em;
+  }
+
+  h3 {
+    margin: 1.9em 0 0.4em;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.016em;
+  }
+
+  blockquote {
+    padding: 0.2em 0 0.2em 1.4em;
+    border-left: 4px solid var(--secondary);
+    color: var(--dark);
+  }
+
+  table {
+    margin: 0;
+    padding: 0;
+    font: 400 1rem/1.45 var(--sans);
+
+    th,
+    td {
+      padding: 0.6rem 1.25rem 0.6rem 0;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    th {
+      color: var(--dark);
+      border-color: var(--lightgray);
+    }
+  }
 }
 
 code {
-  border-radius: 0.35rem;
+  background: var(--deep);
 }
 
-// bimodal underlines section headings; a subtle rule under h2.
-article h2 {
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--lightgray);
+.lead-in {
+  padding: 0 var(--gut);
+
+  .aside {
+    font-size: 1rem;
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  .text {
+    margin-top: 1.5rem;
+  }
 }
 
-// Explorer nav: emerald section headers keep their semibold weight (set
-// explicitly in explorer.scss); the nested note links beneath them read
-// regular weight instead of inheriting the global semibold link style.
-.explorer-content ul li > a {
-  font-weight: 400;
+.evidence + article .lead-in,
+.page-header:has(.evidence) + article .lead-in {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
 }
 
-// Quotes get a tinted pull treatment: emerald marks emphasis, not decoration.
-blockquote {
-  border-left: 3px solid var(--secondary);
-  background-color: color-mix(in srgb, var(--secondary) 7%, transparent);
-  border-radius: 0 10px 10px 0;
-  padding: 0.6rem 1rem;
+.lede {
+  max-width: 47ch;
+  font: 400 clamp(1.4rem, 2.2vw, 1.9375rem) / 1.42 var(--serif);
+  color: var(--dark);
+
+  &.long {
+    max-width: 58ch;
+    font-size: clamp(1.25rem, 1.75vw, 1.5625rem);
+    line-height: 1.5;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// A named part of a note: its heading beside its text on wide screens, above it on narrow ones.
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 0.75rem var(--gap);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut) 0;
+
+  & > h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  // Later corrections and caveats are set like the rest of the note, never smaller.
+  &:last-child {
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+}
+
+.reads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gut) 0;
+
+  &:last-child {
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  section {
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+  }
+
+  .who {
+    margin: 0 0 1.6rem;
+    font-weight: 500;
+    color: var(--secondary);
+  }
+
+  // "Permissions did the damage first." carries its own emphasis; a bullet would be a second one.
+  li:has(> strong:first-child) {
+    margin-left: -1.2em;
+    list-style: none;
+  }
+}
+
+.essay {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 2rem var(--gap);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--gut);
+
+  .text {
+    max-width: 38em;
+
+    & > h2:first-child {
+      margin-top: 0;
+    }
+  }
+}
+
+.rail {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  font-size: 1rem;
+  line-height: 1.35;
+
+  p {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.4rem 0;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+// --- After a note ------------------------------------------------------------------------------
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(3rem, 7vw, 6rem) var(--gut);
+  background: var(--moss);
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  h2:not(:first-child) {
+    margin-top: 2.75rem;
+  }
+
+  .source-text p {
+    margin: 0 0 0.9rem;
+  }
+
+  & > .more-source > .link {
+    display: inline-block;
+    margin-top: 2rem;
+  }
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    font-weight: 500;
+    color: var(--dark);
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  &.all {
+    gap: 0.4rem 2rem;
+    font-size: 1.125rem;
+  }
+}
+
+.titles {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.7rem 0;
+
+    & > a {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--dark);
+
+      &:hover {
+        color: var(--secondary);
+      }
+    }
+
+    p {
+      margin: 0.1rem 0 0;
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+// --- Lists -------------------------------------------------------------------------------------
+.listing {
+  padding: clamp(3rem, 6vw, 5rem) var(--gut);
+}
+
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 10fr);
+  gap: 1rem var(--gap);
+
+  & + .day {
+    margin-top: 3.5rem;
+  }
+
+  & > h2,
+  & > h3 {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--darkgray);
+  }
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 0.35rem 1.5rem;
+    align-items: baseline;
+    padding: 1.05rem 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+
+  b {
+    // Spans the title and summary, so a long credit never pushes the summary down.
+    grid-row: 1 / span 2;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--secondary);
+  }
+
+  a {
+    max-width: 38ch;
+    font-size: clamp(1.1875rem, 1.75vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+    color: var(--dark);
+
+    // The whole row is the target.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  li:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--secondary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  p {
+    grid-column: 2;
+    max-width: 66ch;
+    margin: 0;
+  }
+}
+
+.rules {
+  background: var(--deep);
+}
+
+// --- Homepage ----------------------------------------------------------------------------------
+.home {
+  .label {
+    margin: 0 0 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--secondary);
+  }
+
+  .lead-text {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut) clamp(3.5rem, 7vw, 6.5rem);
+
+    & > p {
+      max-width: 38em;
+      margin: 0;
+      font: 400 clamp(1.25rem, 1.75vw, 1.5625rem) / 1.5 var(--serif);
+      color: var(--dark);
+    }
+
+    .link {
+      font-size: 1.125rem;
+    }
+
+    div p {
+      margin: 0.9rem 0 0;
+      font-size: 1rem;
+    }
+  }
+
+  .lead > .page-head + .lead-text {
+    padding-top: 0;
+  }
+}
+
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gut);
+  background: var(--secondary);
+  color: var(--on-signal);
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  & > div:first-child p {
+    max-width: 24ch;
+    font-size: clamp(1.7rem, 3.3vw, 3rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.026em;
+  }
+
+  a,
+  a:hover {
+    font-weight: 600;
+    color: inherit;
+    text-decoration-color: currentColor;
+  }
+}
+
+.briefing {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(3.5rem, 8vw, 7.5rem) var(--gut);
+
+  h3 {
+    margin: 0;
+    font-size: clamp(2rem, 3.9vw, 3.6rem);
+    line-height: 1.03;
+    letter-spacing: -0.033em;
+
+    span {
+      display: block;
+      text-wrap: balance;
+    }
+  }
+
+  h3 a:hover {
+    color: var(--secondary);
+  }
+
+  .excerpt {
+    max-width: 36em;
+    margin: 1.5rem 0 1.6rem;
+    font: 400 1.1875rem/1.62 var(--serif);
+  }
+}
+
+.earlier {
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 1.5rem;
+  }
+
+  a {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--dark);
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  span {
+    font-size: 1rem;
+  }
+}
+
+.changed {
+  padding: clamp(3.5rem, 8vw, 7.5rem) var(--gut);
+  background: var(--deep);
+
+  & > .link {
+    display: inline-block;
+    margin-top: 2.5rem;
+  }
+}
+
+.library {
+  padding-top: clamp(3.5rem, 8vw, 7rem);
+
+  .label {
+    padding: 0 var(--gut);
+  }
+}
+
+.stratum {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr);
+  gap: 1rem var(--gap);
+  align-items: center;
+  padding: 1.75rem var(--gut);
+  transition: padding 0.25s ease;
+
+  @for $i from 1 through 5 {
+    &:nth-of-type(#{$i}) {
+      background: var(--s#{$i});
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(2rem, 4.2vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.038em;
+  }
+
+  p {
+    max-width: 32ch;
+    margin: 0;
+    color: var(--dark);
+  }
+
+  small {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--dark);
+  }
+
+  &:hover {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding: 3rem var(--gut);
+
+  a:hover {
+    color: var(--secondary);
+  }
+
+  span {
+    margin-left: auto;
+  }
+}
+
+// --- Previews: hover cards and the search panel show a note small ------------------------------
+.popover-inner,
+.preview-inner {
+  .page-head,
+  .lead-in,
+  .part,
+  .reads,
+  .essay {
+    display: block;
+    padding: 1.25rem 0 0;
+  }
+
+  .headline,
+  .headline.long {
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .proof {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .lede,
+  .lede.long {
+    font-size: 1.1875rem;
+    line-height: 1.5;
+  }
+
+  .text {
+    font-size: 1.0625rem;
+  }
+
+  .reads section + section {
+    margin-top: 1.75rem;
+  }
+
+  .evidence,
+  .rail {
+    display: none;
+  }
+}
+
+.popover > .popover-inner {
+  font: 400 1rem/1.5 var(--sans);
+  padding-bottom: 1.5rem;
+  background: var(--moss);
+  border: 0;
+  border-radius: 0;
+}
+
+.site-header .search > .search-container {
+  background: color-mix(in srgb, var(--deep) 72%, transparent);
+
+  & > .search-space {
+    & > * {
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--moss);
+    }
+
+    & > input {
+      padding: 0.7em 1rem;
+      border: 0;
+      font: 500 1.5rem/1.3 var(--sans);
+
+      &:focus {
+        outline: 3px solid var(--secondary);
+        outline-offset: 0;
+      }
+    }
+
+    & > .search-layout {
+      border: 0;
+
+      .results-container {
+        border-right: 0;
+        background: var(--light);
+      }
+
+      .result-card {
+        padding: 1rem;
+        border-bottom: 0;
+        line-height: 1.3;
+
+        &:hover,
+        &:focus,
+        &.focus {
+          background: var(--moss);
+        }
+
+        h3 {
+          font-size: 1.0625rem;
+          font-weight: 600;
+          line-height: 1.3;
+        }
+      }
+
+      .preview-container {
+        font-weight: 400;
+      }
+
+      .highlight {
+        border-radius: 0;
+        color: inherit;
+        background: color-mix(in srgb, var(--secondary) 32%, transparent);
+      }
+    }
+  }
+}
+
+// --- Narrow screens ----------------------------------------------------------------------------
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    padding-block: 0.75rem;
+
+    nav {
+      order: 3;
+      width: 100%;
+    }
+  }
+
+  .part,
+  .reads,
+  .essay,
+  .more,
+  .day,
+  .briefing,
+  .statement,
+  .stratum,
+  .home .lead-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stratum {
+    gap: 0.5rem;
+  }
+
+  .rail,
+  .day > h2,
+  .day > h3 {
+    position: static;
+  }
+
+  .rows li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows b {
+    grid-row: auto;
+  }
+
+  .rows p {
+    grid-column: 1;
+  }
+
+  .site-footer span {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    column-gap: 1rem;
+
+    .brand {
+      gap: 0.55rem;
+      font-size: 1.0625rem;
+    }
+
+    nav {
+      gap: 0.5rem;
+      justify-content: space-between;
+    }
+  }
+
+  // The narrowest phones: everything still fits on two rows.
+  @media (max-width: 359px) {
+    .site-header {
+      column-gap: 0.7rem;
+      font-size: 0.9375rem;
+
+      .brand {
+        gap: 0.4rem;
+        font-size: 0.9375rem;
+
+        svg {
+          width: 18px;
+        }
+      }
+    }
+  }
+
+  .evidence .field-wide {
+    display: none !important;
+  }
+
+  .evidence .field-narrow {
+    display: block !important;
+  }
+
+  .evidence .tiers {
+    grid-template-columns: 1fr;
+  }
 }

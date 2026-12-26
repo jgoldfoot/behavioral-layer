@@ -1,114 +1,76 @@
-import { FullSlug, isFolderPath, resolveRelative } from "../util/path"
+import { resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
-import { Date, getDate } from "./Date"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import { GlobalConfiguration } from "../cfg"
+import { getDate } from "./Date"
+import {
+  briefings,
+  coversOf,
+  creditLabel,
+  groupByDay,
+  isNote,
+  leadSentences,
+  longDate,
+  addedOn,
+  sectionName,
+  sectionOf,
+  smart,
+} from "../util/publication"
 
 export type SortFn = (f1: QuartzPluginData, f2: QuartzPluginData) => number
 
 export function byDateAndAlphabetical(cfg: GlobalConfiguration): SortFn {
   return (f1, f2) => {
-    // Sort by date/alphabetical
-    if (f1.dates && f2.dates) {
-      // sort descending
-      return getDate(cfg, f2)!.getTime() - getDate(cfg, f1)!.getTime()
-    } else if (f1.dates && !f2.dates) {
-      // prioritize files with dates
-      return -1
-    } else if (!f1.dates && f2.dates) {
-      return 1
-    }
-
-    // otherwise, sort lexographically by title
-    const f1Title = f1.frontmatter?.title.toLowerCase() ?? ""
-    const f2Title = f2.frontmatter?.title.toLowerCase() ?? ""
-    return f1Title.localeCompare(f2Title)
-  }
-}
-
-export function byDateAndAlphabeticalFolderFirst(cfg: GlobalConfiguration): SortFn {
-  return (f1, f2) => {
-    // Sort folders first
-    const f1IsFolder = isFolderPath(f1.slug ?? "")
-    const f2IsFolder = isFolderPath(f2.slug ?? "")
-    if (f1IsFolder && !f2IsFolder) return -1
-    if (!f1IsFolder && f2IsFolder) return 1
-
-    // If both are folders or both are files, sort by date/alphabetical
-    if (f1.dates && f2.dates) {
-      // sort descending
-      return getDate(cfg, f2)!.getTime() - getDate(cfg, f1)!.getTime()
-    } else if (f1.dates && !f2.dates) {
-      // prioritize files with dates
-      return -1
-    } else if (!f1.dates && f2.dates) {
-      return 1
-    }
-
-    // otherwise, sort lexographically by title
-    const f1Title = f1.frontmatter?.title.toLowerCase() ?? ""
-    const f2Title = f2.frontmatter?.title.toLowerCase() ?? ""
-    return f1Title.localeCompare(f2Title)
+    const [d1, d2] = [f1, f2].map((f) => (f.dates ? getDate(cfg, f)!.getTime() : 0))
+    const [t1, t2] = [f1, f2].map((f) => f.frontmatter?.title.toLowerCase() ?? "")
+    return d2 - d1 || t1.localeCompare(t2)
   }
 }
 
 type Props = {
   limit?: number
   sort?: SortFn
+  /** What the narrow column says about each entry. */
+  label?: "credit" | "section" | "covers"
+  /** Group under dates, for sections where when it happened is the point. */
+  byDay?: boolean
 } & QuartzComponentProps
 
-export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
-  const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
-  let list = allFiles.sort(sorter)
-  if (limit) {
-    list = list.slice(0, limit)
-  }
+export const PageList: QuartzComponent = (props: Props) => {
+  const { cfg, fileData, allFiles, limit, sort, byDay } = props
+  const kind = props.label ?? "section"
+  const sorted =
+    kind === "covers" ? briefings(allFiles) : [...allFiles].sort(sort ?? byDateAndAlphabetical(cfg))
+  const list = sorted.filter((p) => isNote(p)).slice(0, limit)
 
-  return (
-    <ul class="section-ul">
-      {list.map((page) => {
-        const title = page.frontmatter?.title
-        const tags = page.frontmatter?.tags ?? []
+  const label = (p: QuartzPluginData) =>
+    kind === "credit"
+      ? creditLabel(p)
+      : kind === "covers"
+        ? (coversOf(p)?.dates ?? longDate(addedOn(p)))
+        : sectionName(sectionOf(p))
 
-        return (
-          <li class="section-li">
-            <div class="section">
-              <p class="meta">
-                {page.dates && <Date date={getDate(cfg, page)!} locale={cfg.locale} />}
-              </p>
-              <div class="desc">
-                <h3>
-                  <a href={resolveRelative(fileData.slug!, page.slug!)} class="internal">
-                    {title}
-                  </a>
-                </h3>
-              </div>
-              <ul class="tags">
-                {tags.map((tag) => (
-                  <li>
-                    <a
-                      class="internal tag-link"
-                      href={resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)}
-                    >
-                      {tag}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        )
-      })}
+  const rows = (pages: QuartzPluginData[]) => (
+    <ul class="rows">
+      {pages.map((p) => (
+        <li>
+          <b>{label(p)}</b>
+          <a href={resolveRelative(fileData.slug!, p.slug!)}>{smart(p.frontmatter?.title ?? "")}</a>
+          <p>{leadSentences(p)}</p>
+        </li>
+      ))}
     </ul>
   )
-}
 
-PageList.css = `
-.section h3 {
-  margin: 0;
+  if (!byDay) return rows(list)
+  return (
+    <>
+      {groupByDay(list).map(([day, pages]) => (
+        <div class="day">
+          <h2>{longDate(day)}</h2>
+          {rows(pages)}
+        </div>
+      ))}
+    </>
+  )
 }
-
-.section > .tags {
-  margin: 0;
-}
-`

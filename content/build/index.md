@@ -1,6 +1,7 @@
 ---
 title: Build
 description: "Agent frameworks, orchestration, memory, tool use, and harnesses, read for how they support or undermine behavioral contracts, escalation, and repair."
+tagline: Frameworks, memory, tools, and protocols.
 noteType: index
 section: build
 tags:
