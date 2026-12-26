@@ -54,3 +54,4 @@ Primary: [Claude Opus 4.8 System Card](https://www.anthropic.com/claude-opus-4-8
 - [[sycophancy|Sycophancy]] - a behavioral failure mode system cards now test for
 - [[prompt-injection|Prompt Injection]] - a vulnerability this card reports in its own model
 - [[behavioral-contracts|Behavioral Contracts]] - what a system card documents, read as behavior
+- [[claude-sonnet-5-system-card|Claude Sonnet 5 System Card]] - the same discipline, a later model

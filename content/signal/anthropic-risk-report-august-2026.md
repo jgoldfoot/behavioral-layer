@@ -53,3 +53,4 @@ Primary: [Risk Report: August 2026](https://www.anthropic.com/aug-2026-risk-repo
 - [[alignment-faking|Alignment Faking]] - the corpus that re-entered the training data
 - [[guardrails|Guardrails]]
 - [[specification-is-enforcement|Specification Is Enforcement]]
+- [[anthropic-alignment-security-remediation|Anthropic's alignment and security remediation]] - what the company said it would fix

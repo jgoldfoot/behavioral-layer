@@ -33,3 +33,4 @@ Correction (2026-10-15): an earlier version of this note quoted the false-positi
 - [[claude-sonnet-5-agentic-safety|Claude Sonnet 5's agentic-safety report]]
 - [[guardrails|Guardrails]]
 - [[specification-is-enforcement|Specification is enforcement]]
+- [[fable-5-biology-safeguard-recalibration|Fable 5's biology safeguard recalibration]] - the cost of false positives, measured

@@ -6,7 +6,7 @@ audience: both
 source_tier: original
 credit: [Joel Goldfoot]
 date_added: 2026-06-24
-last_verified: 2026-06-24
+last_verified: 2026-12-26
 status: live
 tags: [behavioral-layer, ux, design, thesis, trust]
 ---
@@ -25,7 +25,7 @@ That is the move. The design surface that decides whether one of these systems c
 
 The behavioral layer is everything that governs how an AI system acts, sitting between the model's raw capability and the trust required to deploy it. It is the refusals and the disclosures, the escalation paths and the confidence signals, the rules the system follows under adversarial pressure and the way it fails when it fails.
 
-The mistake is to think this layer is soft, a matter of prompt wording and vibe. It is not. It is specified, enforced, measured, attacked, and owned, the same way any serious engineering surface is. A behavioral contract states what the system will and will not do. Most of that contract turns out to be enforceable in code. The rest is measured against benchmarks and probed by red teams. And all of it has to belong to someone, because behavior with no owner is just whatever the model happened to do.
+The mistake is to think this layer is soft, a matter of prompt wording and vibe. It is not. It is specified, enforced, measured, attacked, and owned, the same way any serious engineering surface is. A behavioral contract states what the system will and will not do. A meaningful share of that contract can turn out to be enforceable in code. The rest is measured against benchmarks and probed by red teams. And all of it has to belong to someone, because behavior with no owner is just whatever the model happened to do.
 
 ## Why it becomes a discipline
 

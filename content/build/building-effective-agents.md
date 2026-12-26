@@ -66,3 +66,4 @@ Primary: [Building Effective Agents](https://www.anthropic.com/research/building
 - [[behavioral-contracts|Behavioral Contracts]] - autonomy boundaries are behavior that gets specified
 - [[who-owns-the-behavior|Who Owns the Behavior]] - the autonomy and safety tradeoff is an ownership call
 - [[failure-and-repair|Failure and Repair]] - human-in-the-loop is the escalation path made structural
+- [[react|ReAct]] - the reasoning-and-acting loop many agents still follow

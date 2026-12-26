@@ -52,3 +52,4 @@ Primary: [Training Language Models to Follow Instructions with Human Feedback](h
 - [[sycophancy|Sycophancy]] - the failure mode that human-feedback training can introduce
 - [[behavioral-contracts|Behavioral Contracts]] - what you specify on top of an instruction-following model
 - [[openai-model-spec|OpenAI Model Spec]] - the same lab later writing down what the model should follow
+- [[sparrow|Sparrow]] - rules and human feedback applied to a dialogue agent

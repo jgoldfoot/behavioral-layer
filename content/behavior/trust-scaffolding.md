@@ -6,7 +6,7 @@ audience: both
 source_tier: original
 credit: [Joel Goldfoot]
 date_added: 2026-07-09
-last_verified: 2026-07-09
+last_verified: 2026-12-26
 status: live
 tags: [trust, scaffolding, previews, confirmation, undo, autonomy]
 ---

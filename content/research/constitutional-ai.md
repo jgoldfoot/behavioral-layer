@@ -55,3 +55,4 @@ Primary: [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/ab
 - [[openai-model-spec|OpenAI Model Spec]] - the same goal from the published-standard side
 - [[behavioral-contracts|Behavioral Contracts]] - governing conduct at the application layer, where principles meet concrete cases
 - [[tau-bench]] - measuring whether trained-in behavior holds under repeated trials
+- [[instructgpt|InstructGPT]] - the human-feedback method this work builds on
