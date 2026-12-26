@@ -18,7 +18,9 @@ const config: QuartzConfig = {
     // Used for the sitemap, RSS feed, and OG images.
     baseUrl: "behaviorlayer.ai",
     ignorePatterns: ["private", "templates", ".obsidian"],
-    defaultDateType: "modified",
+    // Lists show when a note was published. "modified" maps to last_verified, so every
+    // re-check used to re-date a note and shuffle it to the top of its section.
+    defaultDateType: "published",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,

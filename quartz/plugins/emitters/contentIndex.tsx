@@ -1,6 +1,5 @@
 import { Root } from "hast"
 import { GlobalConfiguration } from "../../cfg"
-import { getDate } from "../../components/Date"
 import { escapeHTML } from "../../util/escape"
 import { FilePath, FullSlug, SimpleSlug, joinSegments, simplifySlug } from "../../util/path"
 import { QuartzEmitterPlugin } from "../types"
@@ -18,6 +17,7 @@ export type ContentDetails = {
   content: string
   richContent?: string
   date?: Date
+  published?: Date
   description?: string
 }
 
@@ -33,7 +33,7 @@ interface Options {
 const defaultOptions: Options = {
   enableSiteMap: true,
   enableRSS: true,
-  rssLimit: 10,
+  rssLimit: 20,
   rssFullHtml: false,
   rssSlug: "index",
   includeEmptyFiles: true,
@@ -59,21 +59,18 @@ function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?:
     <link>https://${joinSegments(base, encodeURI(slug))}</link>
     <guid>https://${joinSegments(base, encodeURI(slug))}</guid>
     <description><![CDATA[ ${content.richContent ?? content.description} ]]></description>
-    <pubDate>${content.date?.toUTCString()}</pubDate>
+    <pubDate>${content.published?.toUTCString()}</pubDate>
   </item>`
 
   const items = Array.from(idx)
-    .sort(([_, f1], [__, f2]) => {
-      if (f1.date && f2.date) {
-        return f2.date.getTime() - f1.date.getTime()
-      } else if (f1.date && !f2.date) {
-        return -1
-      } else if (!f1.date && f2.date) {
-        return 1
-      }
-
-      return f1.title.localeCompare(f2.title)
-    })
+    .filter(([_, f]) => f.published)
+    .sort(
+      ([s1, f1], [s2, f2]) =>
+        f2.published!.getTime() - f1.published!.getTime() ||
+        // same day: the briefing first, then alphabetical
+        Number(s2.startsWith("briefings/")) - Number(s1.startsWith("briefings/")) ||
+        f1.title.localeCompare(f2.title),
+    )
     .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
     .slice(0, limit ?? idx.size)
     .join("")
@@ -101,7 +98,12 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
       const linkIndex: ContentIndexMap = new Map()
       for (const [tree, file] of content) {
         const slug = file.data.slug!
-        const date = getDate(ctx.cfg.configuration, file.data) ?? new Date()
+        // Sitemap lastmod wants the last change; the feed wants the publish date, and only
+        // for notes that have one, so index pages and About never appear as news.
+        const date = file.data.dates?.modified ?? new Date()
+        const published = file.data.frontmatter?.published
+          ? file.data.dates?.published
+          : undefined
         if (opts?.includeEmptyFiles || (file.data.text && file.data.text !== "")) {
           linkIndex.set(slug, {
             slug,
@@ -114,6 +116,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
               ? escapeHTML(toHtml(tree as Root, { allowDangerousHtml: true }))
               : undefined,
             date: date,
+            published,
             description: file.data.description ?? "",
           })
         }
@@ -157,6 +160,7 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
           // for the RSS feed
           delete content.description
           delete content.date
+          delete content.published
           return [slug, content]
         }),
       )
