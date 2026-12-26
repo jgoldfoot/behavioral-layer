@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Model Context Protocol]
-date_added: 2026-08-31
-last_verified: 2026-08-31
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [mcp, protocol, agent-identity, delegation, tool-discovery, authorization, governance]
 ---

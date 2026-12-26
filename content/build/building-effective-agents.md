@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Anthropic]
 date_added: 2026-06-24
-last_verified: 2026-08-18
+last_verified: 2026-12-26
 status: live
 tags: [agents, autonomy, oversight, design, behavior]
 ---
@@ -26,7 +26,7 @@ It belongs on a site about behavior because autonomy is the dial that sets how m
 
 Start with the least autonomous thing that works, and add autonomy only when it earns its place. A predefined workflow is easier to reason about, test, and trust than an agent that decides its own path, so the burden of proof is on the autonomy, not on the simplicity.
 
-The decision turns on error cost and error visibility. An agent is a reasonable bet where mistakes are cheap, easily caught, or verifiable, which is why coding agents work: tests tell you immediately when the agent was wrong. Where mistakes are expensive or hard to detect, the guidance points toward tighter controls: read-only access, narrower tools, and a human in the loop for consequential actions. Those are behavioral controls expressed as architecture.
+The decision turns on error cost and error visibility. An agent is a reasonable bet where mistakes are cheap, easily caught, or verifiable, which is why coding agents work: tests tell you immediately when the agent was wrong. Where mistakes are expensive or hard to detect, the guide recommends "extensive testing in sandboxed environments, along with the appropriate guardrails," pausing "for human feedback at checkpoints or when encountering blockers," and stopping conditions such as a maximum number of iterations. Those are behavioral controls expressed as architecture. Read-only access and narrower tools are this site's extension of the same logic, not the guide's words.
 
 The practical move is to design the autonomy deliberately. Decide what the agent may do on its own, what requires a checkpoint, and where it must stop and ask, before you ship, rather than discovering those boundaries from incidents.
 
@@ -55,6 +55,8 @@ has been refreshed. Read the architectural argument as still current and the spe
 its own publisher.
 
 ## Source
+
+Correction (2026-12-26): an earlier version of this note credited the guide with recommending read-only access and narrower tools. It does not, and the Builder read now quotes what it does recommend.
 
 Primary: [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) (Anthropic, 2024).
 

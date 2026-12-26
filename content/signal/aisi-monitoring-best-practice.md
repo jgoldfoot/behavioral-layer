@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [UK AI Security Institute]
-date_added: 2026-12-21
-last_verified: 2026-12-21
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [monitoring, human-oversight, ai-control, chain-of-thought, assurance, standards]
 ---

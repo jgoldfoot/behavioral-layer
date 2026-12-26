@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Anthropic]
-date_added: 2026-10-15
-last_verified: 2026-10-15
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [system-card, model-behavior, honesty, over-refusal, subagents, documentation-practice]
 ---

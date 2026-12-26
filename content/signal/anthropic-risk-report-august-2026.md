@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Anthropic]
-date_added: 2026-09-07
-last_verified: 2026-09-07
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [governance, risk-assessment, rsp, evaluation-awareness, monitoring, training-data-contamination, model-behavior, incident]
 ---

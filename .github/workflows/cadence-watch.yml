@@ -1,0 +1,32 @@
+name: Cadence watchdog
+
+# Independent of the publishing pipeline on purpose. From 2026-09-23 to 2026-12-26 the site
+# published nothing and nobody was told, because the only thing that could have reported the
+# stall was the thing that had stalled. This raises an issue (which emails the owner) when no
+# Signal entry or briefing has been added for ten days.
+on:
+  schedule:
+    - cron: "0 17 * * 4"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the newest publication date
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(grep -hoP '^date_added:\s*\K\d{4}-\d{2}-\d{2}' content/signal/*.md content/briefings/*.md | sort | tail -1)
+          age=$(( ( $(date -u +%s) - $(date -u -d "$newest" +%s) ) / 86400 ))
+          echo "Newest publication: $newest ($age days ago)"
+          if [ "$age" -le 10 ]; then exit 0; fi
+          title="The site has stopped publishing"
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --assignee jgoldfoot \
+              --body "Nothing has been published since $newest ($age days). The weekly run is stalled. Check that both Behavioral Layer scheduled tasks are enabled and set to Auto, then run the weekly one."
+          fi
+          exit 1

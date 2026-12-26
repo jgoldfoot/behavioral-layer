@@ -7,12 +7,12 @@ audience: both
 source_tier: 1
 credit: [OpenAI]
 date_added: 2026-08-18
-last_verified: 2026-10-15
+last_verified: 2026-12-26
 status: live
 tags: [model-spec, behavioral-contracts, specification, agent-autonomy, transparency, expectation-setting]
 ---
 
-`model-spec.openai.com` now serves a version dated 2026-08-18, which adds a new guideline making the accuracy of the user's mental model of the assistant an explicit behavioral obligation, and revises the clauses governing agent autonomy scope, intent inference, and minors.
+OpenAI published a Model Spec version dated 2026-08-18, since superseded, which adds a new guideline making the accuracy of the user's mental model of the assistant an explicit behavioral obligation, and revises the clauses governing agent autonomy scope, intent inference, and minors.
 
 ## Builder read
 
@@ -30,9 +30,13 @@ Two things follow for anyone deploying on this stack. First, the disclosure obli
 
 Note the standing limit on all of this, which the previous version carried too: the Model Spec states intended behavior. It is a document to test a deployed system against, not a description of what any shipped model already does.
 
+## Since publication
+
+OpenAI replaced this version with one [dated 2026-10-29](https://model-spec.openai.com/2026-10-29.html). Most of the clauses quoted above survive in it, including the "Be clear about capabilities and limits" section, the ban on using tools to investigate intent, the ads language, and the relational limits for users under 18. The autonomy bound softened again: the August "must include an ending condition" became "should include an ending condition." The operative sentence about the user's mental model was also reworded, so quote the August text as the August text. The standing note on the [[openai-model-spec|OpenAI Model Spec]] tracks the current version.
+
 ## Source
 
-Primary: [Model Spec (2026/08/18)](https://model-spec.openai.com/2026-08-18.html), OpenAI, dated August 18, 2026, and served as the current version at [model-spec.openai.com](https://model-spec.openai.com/). Statements about what changed are from a direct comparison of that document against the previous published version, [Model Spec (2025/12/18)](https://model-spec.openai.com/2025-12-18.html), which OpenAI continues to host. OpenAI's own account of the release is the "Updates to the OpenAI Model Spec (August 18, 2026)" entry in its [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes), located and checked against this note on 2026-10-15 (not available when the note was first published). That entry lists the teen relational-interaction principles, the handling of "false or unsupported premises," the new "Be clear about capabilities and limits" section, and the removal of "outdated guidance for pre-reasoning models," which this note's diff does not cover. It describes the remainder as "a few other small changes and copy edits"; the autonomy, intent, ads, and objectivity revisions above are among those, and their significance is this note's reading, not OpenAI's.
+Primary: [Model Spec (2026/08/18)](https://model-spec.openai.com/2026-08-18.html), OpenAI, dated August 18, 2026. Statements about what changed are from a direct comparison of that document against the previous published version, [Model Spec (2025/12/18)](https://model-spec.openai.com/2025-12-18.html), which OpenAI continues to host. OpenAI's own account of the release is the "Updates to the OpenAI Model Spec (August 18, 2026)" entry in its [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes), located and checked against this note on 2026-10-15 (not available when the note was first published). That entry lists the teen relational-interaction principles, the handling of "false or unsupported premises," the new "Be clear about capabilities and limits" section, and the removal of "outdated guidance for pre-reasoning models," which this note's diff does not cover. It describes the remainder as "a few other small changes and copy edits"; the autonomy, intent, ads, and objectivity revisions above are among those, and their significance is this note's reading, not OpenAI's.
 
 ## Related
 

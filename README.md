@@ -15,16 +15,16 @@ Accuracy is the brand. The governing standard for all content is
 Most notes here are produced by an agentic research pipeline operating under written
 behavioral contracts (`.claude/skills/research-note/` and `.claude/skills/weekly-signal/`):
 agents discover primary sources, read them, draft notes with verbatim-traced claims, run
-the guardrails, and open a pull request. A scheduled weekly run keeps the Signal feed
-current. The agents propose; they never merge their own proposals. Publication is tiered
-(EDITORIAL section 11): verified Signal batches can auto-merge after a 48-hour human veto
-window, while analysis and voice content always take the steward's merge, and CI re-runs
-the guardrails on every PR independently. The full end-to-end process, including its
+the guardrails, open a pull request, and merge it when every gate passes. A scheduled
+weekly run does all of it, including the briefing and re-checking older notes against their
+sources, and no step waits for a person (EDITORIAL section 11). Verification is mechanical:
+quotations are matched against full source text, and CI re-runs the guardrails on every PR. The full end-to-end process, including its
 gates and its governance, is described on the site's
 [About page](https://behaviorlayer.ai/about).
 
 This repo is therefore an instance of the site's own thesis: an autonomous system governed
-by a specified contract, enforced mechanically, and verified by a person.
+by a specified contract and enforced mechanically, with a person who sets the contract and can
+reverse anything done under it.
 
 ## One repo, three things
 
@@ -56,12 +56,12 @@ content/            the vault and the published site (Markdown notes)
   index.md          site home
   dashboard.md      Dataview maintenance views (Obsidian-only; not published)
 _templates/         Templater note templates (resource.md); not published
-outlines/           staged drafts for the steward's voice + the notability watch-list;
+outlines/           briefing outlines + the notability watch-list;
                     not published, not linted
 .claude/skills/     the research agents' behavioral contracts (research-note, weekly-signal)
 scripts/            guardrail scripts: content linter, denylist check (fails closed in
                     CI), emitted-metadata check, README drift check, reverification
-                    staleness check, briefings freshness check
+                    staleness check, briefings freshness check, quote verifier
 .editorial/         forbidden-term guardrail config (real list is never committed)
 .github/workflows/  CI (runs the guardrails and the build on every PR and push to main)
 quartz.config.ts    site configuration (title, plugins)
@@ -87,7 +87,7 @@ npm run build          # one-off static build into public/
 scheduled weekly run fire). The agent works under its contract: tier-1 primary sources
 only, every claim fetched and verified verbatim, the notability bar (EDITORIAL 1.6) and
 scope-words rule (6.4) applied, guardrails run locally, and the result proposed as a PR.
-Nothing publishes until the steward merges.
+It publishes when every gate passes.
 
 **The manual path.** Create a note from `_templates/resource.md` in the right section
 folder, fill in a `url` to a primary source (required: CI fails without it), write both
@@ -109,10 +109,10 @@ machine-readable metadata (publish dates, MIME types, the search verification ta
 
 - **Live** at [behaviorlayer.ai](https://behaviorlayer.ai) (GitHub Pages, deployed by
   `.github/workflows/deploy.yml` on every merge to `main`; HTTPS enforced).
-- **Cadence:** a scheduled weekly research run proposes Signal entries and a briefing
-  draft each Monday. Publication is tiered (EDITORIAL section 11): signal batches that
-  pass all gates plus an independent verification pass auto-merge after a 48-hour human
-  veto window; research notes and voice content always take the steward's merge.
+- **Cadence:** a scheduled run publishes every Monday, and a Wednesday run finishes anything
+  Monday did not and checks the live site. The steward is emailed after every publication and
+  every failure. `.github/workflows/cadence-watch.yml` independently raises an issue if nothing
+  has published for ten days.
 - **Guardrails active in CI**, including the `EDITORIAL_DENYLIST` secret.
 - **Analytics: deliberately off** pending a decision on cookieless measurement; the site
   sets no tracking cookies.
@@ -124,4 +124,4 @@ machine-readable metadata (publish dates, MIME types, the search verification ta
 Built on [Quartz v4](https://github.com/jackyzha0/quartz) (MIT), which ships in this repo and
 is covered by `LICENSE.txt`.
 
-<!-- readme-verified: 2026-08-09 -->
+<!-- readme-verified: 2026-12-26 -->

@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Google DeepMind, OpenMined, AVERI, MLCommons, and Singapore AISI]
-date_added: 2026-08-31
-last_verified: 2026-08-31
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [evaluation, benchmark-contamination, third-party-evaluation, confidential-computing, measurement-validity, governance]
 ---

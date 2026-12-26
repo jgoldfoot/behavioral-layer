@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Bhamidipaty, Robson, Lyu, and Ndousse (Anthropic Fellows Program, University of Edinburgh, Anthropic)]
-date_added: 2026-12-21
-last_verified: 2026-12-21
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [evaluation, embodied-ai, honesty, false-completion, generalization, small-models]
 ---

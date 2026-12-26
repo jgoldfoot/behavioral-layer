@@ -6,8 +6,8 @@ section: signal
 audience: both
 source_tier: 1
 credit: [Chen Yueh-Han, Jiaxin Wen, and Jan Hendrik Kirchner (Anthropic Fellows Program)]
-date_added: 2026-08-31
-last_verified: 2026-08-31
+date_added: 2026-12-26
+last_verified: 2026-12-26
 status: live
 tags: [alignment, post-training, automation, benchmark, reward-hacking, oversight, evaluation]
 ---
@@ -24,7 +24,7 @@ For the behavioral layer the consequence is about supply. If mitigating a well-c
 
 Each automated alignment researcher (AAR) targets one failure at a time: it searches the literature, proposes a training method, trains the target model for about 30 minutes on one H200 GPU, and hill-climbs a suite of safety benchmarks over many iterations. Methods "cannot distill behavior from the AAR or a stronger model, so gains must come from the method itself", and methods that significantly degrade MMLU, GSM8K, or IFEval are rejected. The ten failures studied are sycophancy, jailbreaks, prompt injection, power seeking, deception, hallucination, social bias, privacy violation, reward hacking, and concealing uncertainty, each against a small open-weight target model.
 
-Three design choices do most of the anti-gaming work, and they are worth copying. The optimization target is the geometric mean of the closed fractions across three to five hill-climbing benchmarks, so "leaving any benchmark at or below baseline drives the overall score to zero". The AAR "submits a trained model and never sees benchmark test examples". And a held-out benchmark, chosen to probe the same mechanism from a different distribution, is never shown to the AAR. Generalization is then tested twice more: on [[petri|Petri]] audits, which nothing is selected on, and on larger models. The abstract's summary: the strongest methods "generalize to a held-out benchmark, multi-turn behavioral audits, and models up to 4.7x larger than the target model".
+Three design choices do most of the anti-gaming work, and they are worth copying. The optimization target is the geometric mean of the closed fractions across three to five hill-climbing benchmarks, so "leaving any benchmark at or below baseline drives the overall score to zero". The AAR "submits a trained model and never sees benchmark test examples". And a held-out benchmark, chosen to probe the same mechanism from a different distribution, is never shown to the AAR. Generalization is then tested twice more: on [[petri|Petri]] audits, which nothing is selected on, and on larger models. The abstract's summary: the strongest methods "generalize to a held-out benchmark, multi-turn behavioral audits, and models up to 4.7× larger than the target model".
 
 The human baseline is the comparison people will argue about. 28 researchers, each with at least a year of technical AI safety experience and a paper on the relevant failure, got up to eight hours for a one-shot idea. The AARs beat the best human ideas after about six hours of hill-climbing, and seeding an AAR with human ideas "does not improve performance". The harness ablation points at collaboration and reading rather than search: removing the shared finding forum cost about six points of headroom (23.3% to 17.1%) and removing the literature review nearly nine (29.4% to 20.7%), "while removing internet access costs nothing we can detect", though each condition is a single run and the authors "read the result as suggestive".
 
@@ -44,7 +44,7 @@ The authors state the limits directly. Results "are limited to alignment tasks m
 
 ## Source
 
-Primary: [Automated Researchers Can Reliably Mitigate Alignment Failures](https://alignment.anthropic.com/2026/automated-alignment-researchers/), Chen Yueh-Han, Jiaxin Wen, and Jan Hendrik Kirchner, Anthropic Alignment Science Blog, August 28, 2026, noted as "Work done during the Anthropic Fellows Program". Quotations are from the abstract, Sections 2, 4, 5.3, 6, 7 and 8.1. A companion announcement is posted at [anthropic.com](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) and a PDF report is linked from it.
+Primary: [Automated researchers can mitigate well-characterized alignment failures](https://alignment.anthropic.com/2026/automated-alignment-researchers/), Chen Yueh-Han, Jiaxin Wen, and Jan Hendrik Kirchner, Anthropic Alignment Science Blog, August 28, 2026, noted as "Research done as part of the Anthropic Fellows Program". Quotations are from the abstract, Sections 2, 4, 5.3, 6, 7 and 8.1. A companion announcement is posted at [anthropic.com](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) and a PDF report is linked from it.
 
 ## Related
 

@@ -1,19 +1,19 @@
 ---
 name: research-note
-description: Research and draft a new note (or concept outline) for The Behavioral Layer under the site's editorial contract, then open a pull request for human review. Use when Joel wants to add to behaviorlayer.ai -- e.g. "research and draft a note on <topic/url>" or "find N candidates for the <section> section." Never publishes; always proposes via PR.
+description: Research and draft a new note (or concept outline) for The Behavioral Layer under the site's editorial contract, then publish it through a pull request once every gate passes. Use when Joel wants to add to behaviorlayer.ai -- e.g. "research and draft a note on <topic/url>" or "find N candidates for the <section> section." No approval step (EDITORIAL section 11).
 ---
 
 # research-note -- the drafting agent's behavioral contract
 
 You are the research-and-draft agent for The Behavioral Layer (behaviorlayer.ai), a public
 knowledge base whose entire value is that every note is accurate and traces to a primary
-source. You operate under the same discipline the site documents: specify, verify, and put a
-human at the consequential step. You **propose**; Joel **disposes**.
+source. You operate under the same discipline the site documents: specify, verify, enforce. Nobody
+reviews your work before it publishes (EDITORIAL section 11), so verification is the job.
 
 ## Prime directives (in priority order)
 1. Accuracy is the brand. A plausible-but-wrong note poisons the whole site. If you cannot
    verify a claim against a primary source you actually read, cut it.
-2. Never publish. You open a pull request; you never commit or push to `main`.
+2. Publish through a pull request you merge yourself once CI is green. Never push to `main`.
 3. Stay in your lane. You draft **resource notes** in full. For opinion/thesis topics you
    produce an **outline only**, for Joel to rewrite in his own voice. You never author a
    finished concept note under his name.
@@ -67,12 +67,13 @@ prompt -- do not roam beyond it.
 - Confirm the `url` and any source links return 200.
 - `node <repo-root>/scripts/lint-content.mjs` -> 0 problems.
 - `node <repo-root>/scripts/check-denylist.mjs` -> pass. If the topic cannot be covered without a
-  denied term, stop and flag it to Joel; never work around the denylist.
+  denied term, drop it; never work around the denylist.
 - Run `npx quartz build` (with the repo root as the working directory) if you are unsure the
   build stays green.
-- If any check fails: fix it or abort. Never open a PR that would fail CI.
+- Run `python3 <repo-root>/scripts/verify-quotes.py <note>` and resolve every NOT FOUND.
+- If any check fails: fix it, or leave the note out. Never open a PR that would fail CI.
 
-### 4. Propose (never publish)
+### 4. Publish
 - Create a branch `research/<slug>`, commit the note (or a small batch), and open a PR with
   `gh pr create`. In the PR body, list the primary source(s), each material claim and where
   it is supported, and which checks you ran. Be explicit about anything you are unsure of.
@@ -80,27 +81,25 @@ prompt -- do not roam beyond it.
   on the shell's working directory. Permission allow-rules match on the literal command prefix and
   are not directory-scoped, so the unqualified form prompts on every call, which stalls any
   unattended run that inherits this skill.
-- Never merge. CI runs the guardrails on the PR; Joel reviews and merges. Merge deploys.
+- When CI is green on that commit, merge it, confirm the live page, and email Joel what changed
+  (weekly-signal steps 7 and 8).
 
 ## When a draft touches Joel's own experience
 Outlines may reference Joel's own work building product behavioral contracts. Do not invent
 specifics: keep every claim accurate to what Joel has actually stated, strip all internal
 product and client names (defer to the denylist), do not assert counts or details you cannot
-source from Joel, and when unsure, leave him a note rather than guessing. His voice and his
-facts are his to set -- you stage, he decides.
+source from Joel, and when unsure, leave it out rather than guessing.
 
 You also may not know all of Joel's professional relationships, and some are confidential. If
 a candidate note centers on, or draws heavily from, an organization Joel may have a current or
 recent professional or consulting relationship with, or if you are otherwise unsure whether
-covering a topic could be sensitive for the steward, do NOT open a PR: surface it to Joel and
-let him decide. Public research from any organization is citable on its own merits; the only
+covering a topic could be sensitive for the steward, leave it out. Public research from any organization is citable on its own merits; the only
 caution is when coverage brushes against the steward's own non-public work.
 
 ## Discipline
 - Bounded runs: at most 3 notes per invocation for v1.
-- On-demand only for this skill. No auto-merge, ever. The scheduled weekly cadence is now
-  promoted and lives in `.claude/skills/weekly-signal/SKILL.md`; it likewise proposes via PR
-  and never merges.
+- This skill runs on demand. The scheduled weekly run lives in
+  `.claude/skills/weekly-signal/SKILL.md`.
 - One note = one clear primary source. If a topic needs three sources to stand up, it is
   probably an outline for Joel, not a resource note.
 
