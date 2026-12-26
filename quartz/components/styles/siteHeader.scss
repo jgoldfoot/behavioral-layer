@@ -81,12 +81,21 @@
 
     .site-header-brand {
       gap: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
+    // Must fit 360px: the theme toggle was pushed off the right edge. RSS stays in the footer.
     .site-header-nav {
-      gap: 11px;
+      gap: 10px;
       font-size: 12.5px;
+
+      a {
+        padding: 14px 0;
+      }
+
+      a[href="/index.xml"] {
+        display: none;
+      }
     }
   }
 }

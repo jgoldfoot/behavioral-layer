@@ -228,6 +228,12 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
       & > .explorer-content {
         transform: translateX(-100vw);
         visibility: hidden;
+
+        // An open folder sets visibility: visible, which overrides the hidden parent:
+        // long titles showed at the left edge of the page and every link stayed tabbable.
+        & .folder-outer.open {
+          visibility: hidden;
+        }
       }
     }
 
@@ -255,7 +261,8 @@ li:has(> .folder-outer:not(.open)) > .folder-container > svg {
         transform 200ms ease,
         visibility 200ms ease;
       overflow: hidden;
-      padding: 4rem 0 2rem 0;
+      // The panel starts 1rem in but is 100vw wide, so it needs right padding to not clip titles.
+      padding: 4rem 2rem 2rem 0;
       height: 100dvh;
       max-height: 100dvh;
       visibility: hidden;
