@@ -6,18 +6,18 @@ audience: both
 source_tier: original
 credit: [Joel Goldfoot]
 date_added: 2026-06-24
-last_verified: 2026-06-24
+last_verified: 2026-12-26
 status: live
 tags: [behavioral-contracts, specification, enforcement, architecture, determinism]
 ---
 
-The common belief is that AI behavior is squishy, that you shape it with prompts and hope. The opposite is closer to true: once you specify a behavior precisely enough, most of it stops needing the model at all.
+The common belief is that AI behavior is squishy, that you shape it with prompts and hope. The opposite is closer to true: once you specify a behavior precisely enough, a surprising share of it stops needing the model at all.
 
 ## The prose-to-rule move
 
 A behavioral contract starts as prose, because prose is how humans reach agreement on what the system should do. But prose is not enforceable. To enforce a clause, you have to normalize it into something with structure: a trigger that says when the rule applies, a check that says what to look for, and an action that says what happens when it fires.
 
-That move, from a sentence to a typed rule, is where the real information shows up. The moment a clause has a trigger and a check, you can see what kind of rule it actually is. And most rules, it turns out, are not asking the model to exercise judgment. They are asking whether a condition holds, which is a question code can answer.
+That move, from a sentence to a typed rule, is where the real information shows up. The moment a clause has a trigger and a check, you can see what kind of rule it actually is. And many rules, it turns out, are not asking the model to exercise judgment. They are asking whether a condition holds, which is a question code can answer.
 
 ## The enforcement split
 

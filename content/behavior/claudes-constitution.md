@@ -7,12 +7,12 @@ audience: both
 source_tier: 1
 credit: [Anthropic]
 date_added: 2026-07-09
-last_verified: 2026-10-15
+last_verified: 2026-12-26
 status: live
 tags: [behavioral-contracts, model-behavior, alignment, specification, transparency]
 ---
 
-The normative document Anthropic trains Claude toward, published in full: "a detailed description of Anthropic's intentions for Claude's values and behavior" that "plays a crucial role in our training process, and its content directly shapes Claude's behavior."
+The normative document Anthropic trains Claude toward, published in full: "a detailed description of Anthropic's intentions for Claude's values and behavior" that Anthropic says it draws on "in parts of our training process."
 
 ## Builder read
 
@@ -24,7 +24,7 @@ Keep two things distinct. [[constitutional-ai|Constitutional AI]] is the trainin
 
 ## Exec read
 
-The constitution is positioned as "the final authority on our vision for Claude," with the aim that "all of our other guidance and training" be consistent with it. That makes it the closest public artifact to a vendor's behavioral source of truth, and Anthropic gives the governance rationale plainly: publishing "lets people understand which of Claude's behaviors are intended versus unintended, to make informed choices, and to provide useful feedback."
+The constitution is positioned as "the final authority on our vision for Claude," with the aim "for all guidelines, targets, and rewards to be consistent with the constitution." In cases of conflict, "the constitution has final authority." That makes it the closest public artifact to a vendor's behavioral source of truth, and Anthropic gives the governance rationale plainly: publishing "lets people understand which of Claude's behaviors are intended versus unintended, to make informed choices, and to provide useful feedback."
 
 Two implications. First, intended-versus-unintended is now checkable: when a Claude deployment behaves oddly, there is a published standard to compare against. Second, the document is released "under a Creative Commons CC0 1.0 Deed, meaning it can be freely used by anyone for any purpose without asking for permission," which is an invitation to reuse the structure for your own behavioral specifications. With two labs now publishing competing behavior documents, not having one of your own is a visible gap.
 

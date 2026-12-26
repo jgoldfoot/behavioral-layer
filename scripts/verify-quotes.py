@@ -26,12 +26,15 @@ def fetch(url):
     fd, path = tempfile.mkstemp()
     os.close(fd)
     try:
-        code = subprocess.run(["curl", "-sSL", "-m", "60", "-A", UA, "-o", path, "-w", "%{http_code}", url],
+        code = subprocess.run(["curl", "-sSL", "--compressed", "-m", "60", "-A", UA, "-o", path, "-w", "%{http_code}", url],
                               capture_output=True, text=True).stdout
         raw = open(path, "rb").read()
         if raw[:4] == b"%PDF":
             return code, "\n".join(p.extract_text() or "" for p in PdfReader(path).pages)
-        text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw.decode("utf8", "ignore"))
+        text = raw.decode("utf8", "ignore")
+        if "raw.githubusercontent.com" in url:  # Markdown: keep link text, drop targets
+            return code, re.sub(r"\]\([^)]*\)", "]", text)
+        text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
         return code, html.unescape(re.sub(r"(?s)<[^>]+>", " ", text))
     except Exception as e:
         return f"error: {e}", ""
@@ -51,6 +54,9 @@ def sources(text, url):
         m = re.match(r"https://arxiv\.org/abs/([\d.]+(?:v\d+)?)", u)
         if m:
             urls.append(f"https://arxiv.org/pdf/{m[1]}")
+        m = re.match(r"https://github\.com/([^/]+/[^/#?]+)/?$", u)
+        if m:  # the rendered repo page truncates long READMEs
+            urls.append(f"https://raw.githubusercontent.com/{m[1]}/HEAD/README.md")
     return list(dict.fromkeys(u for u in urls if "doi.org" not in u))
 
 def quotes(text):

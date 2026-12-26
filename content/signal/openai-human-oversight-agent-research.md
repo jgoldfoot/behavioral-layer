@@ -39,3 +39,4 @@ Primary: [Staying in the loop: Measuring human oversight of agent-mediated AI re
 - [[trust-in-automation|Trust in Automation]] - the older literature on reliance that outruns understanding
 - [[cognitive-forcing-functions|Cognitive Forcing Functions]] - interface moves that make people engage before accepting
 - [[aisi-monitoring-best-practice|AISI's monitoring best practice]] - treats human review as a claim to be tested
+- [[a-human-in-the-loop-is-a-claim|A Human in the Loop Is a Claim]] - the briefing that puts this study in context

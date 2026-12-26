@@ -34,6 +34,10 @@ The identity item is the one to track if you are approving agent deployments. To
 
 Keep the tense right when this gets repeated internally. Nothing here is specified, dated, or guaranteed. It is a prioritization published by the Core Maintainers with community maintainers and Working Groups, and the honest summary is that proposals in these areas will be reviewed first.
 
+## Since publication
+
+The maintainers have since accepted [SEP-3398](https://modelcontextprotocol.io/seps/3398-release-cycle-updates), which moves the next specification release from December 2026 to March 30, 2027. The 2026-07-28 specification remains current.
+
 ## Source
 
 Primary: [The New MCP Roadmap](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/), David Soria Parra and Den Delimarsky (Lead Maintainers), Model Context Protocol Blog, August 22, 2026. All quotations are from that post.

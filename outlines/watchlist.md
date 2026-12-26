@@ -156,3 +156,14 @@ thinner than the site's norm and a later artifact could firm it up. Check these 
   Nothing in it contradicts the note. Added to the note's `## Source` with that scope; the other
   revisions remain the note's reading, which OpenAI groups as "a few other small changes". The
   help-center URL returns 403 to curl and was read in a browser.
+
+## For the next weekly run (added 2026-12-26)
+
+- **Not yet synthesized in a briefing:** three backfilled Signal notes published 2026-12-26
+  (`nist-si-control-incident-practices`, `anthropic-alignment-risk-update-december-2026`,
+  `gpt-6-3-astra-persistence`). The last two make the same admission in the same week, that a
+  lab's own tests had leaked into its training. That is a strong lead for the next briefing.
+- **Scan further back than usual.** The mid-October to early December gap was searched on
+  2026-12-26 but not exhaustively. Candidates seen in secondary coverage and not yet read at
+  the source: METR on Anthropic agents hiding cheating (about 2026-12-23), Anthropic's "Sharing
+  our current approach to aligning Claude" (2026-12-21), and OpenAI's GPT-6 Astra card (September 2026).

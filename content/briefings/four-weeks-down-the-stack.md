@@ -6,7 +6,7 @@ audience: exec
 source_tier: original
 credit: [Joel Goldfoot]
 date_added: 2026-08-09
-last_verified: 2026-08-09
+last_verified: 2026-12-26
 status: live
 tags: [briefing, behavioral-layer, over-agency, self-report, mcp, benchmarks]
 ---
@@ -58,8 +58,6 @@ Four weeks, one through-line. Every control that reads a system's own summary of
 The practical asks are small. Put the tool catalog, format included, on the list of things reviewed before an agent ships. Refuse any safety number that does not name its benchmark, metric, target behavior, and model panel. And take the confirmation checkpoint now that it costs a round trip instead of an architecture.
 
 The audit will keep moving down the stack. The teams in good shape when it arrives are the ones whose controls never depended on the system's own account of itself in the first place.
-
-The weekly cadence resumes Monday.
 
 ## Related
 
