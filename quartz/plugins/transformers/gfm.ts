@@ -19,7 +19,10 @@ export const GitHubFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>> =
   return {
     name: "GitHubFlavoredMarkdown",
     markdownPlugins() {
-      return opts.enableSmartyPants ? [remarkGfm, smartypants] : [remarkGfm]
+      // "--" is this site's dash (EDITORIAL 6.1 bans the em-dash), so set it as an en dash.
+      return opts.enableSmartyPants
+        ? [remarkGfm, [smartypants, { dashes: "oldschool" }]]
+        : [remarkGfm]
     },
     htmlPlugins() {
       if (opts.linkHeadings) {

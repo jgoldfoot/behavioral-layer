@@ -264,8 +264,22 @@ export function createMap2D(
 
   function palette() {
     return o.dark()
-      ? { P: PAL_DARK, ink: "#f5f5f4", mut: "#b9bfc9", line: "#333333", bg: "#1a1a1a", em: "#34d399" }
-      : { P: PAL_LIGHT, ink: "#1f2937", mut: "#6b7280", line: "#e5e7eb", bg: "#ffffff", em: "#059669" }
+      ? {
+          P: PAL_DARK,
+          ink: "#eff6f0",
+          mut: "#b9cdc3",
+          line: "#2b5147",
+          bg: "#0d2823",
+          em: "#45dfa4",
+        }
+      : {
+          P: PAL_LIGHT,
+          ink: "#0c2a23",
+          mut: "#35524a",
+          line: "#bcd0c5",
+          bg: "#eff5f0",
+          em: "#0a7650",
+        }
   }
 
   function draw() {
@@ -344,7 +358,7 @@ export function createMap2D(
       if (isN && nbr >= 12) continue
       const full = data.nodes[i].t
       const lbl = full.length > 30 ? full.slice(0, 29) + "…" : full
-      ctx.font = (i === hover ? "600 " : "") + "11px Inter, -apple-system, sans-serif"
+      ctx.font = (i === hover ? "600 " : "") + "11px 'Schibsted Grotesk', -apple-system, sans-serif"
       const w2 = ctx.measureText(lbl).width / 2 + 4
       const lx2 = Math.min(Math.max(sim[i].x, vx0 + w2), vx1 - w2)
       let ly2 = sim[i].y - nr(i) - 7
@@ -370,7 +384,7 @@ export function createMap2D(
       n.lo += ((placed.has(i) ? 1 : 0) - n.lo) * EASE
       if (n.lo <= 0.03 || n.lx === undefined) continue
       const isM = !!query && data.nodes[i].t.toLowerCase().indexOf(query) >= 0
-      ctx.font = (i === hover ? "600 " : "") + "11px Inter, -apple-system, sans-serif"
+      ctx.font = (i === hover ? "600 " : "") + "11px 'Schibsted Grotesk', -apple-system, sans-serif"
       ctx.globalAlpha = n.lo
       ctx.lineWidth = 3.5
       ctx.strokeStyle = bg
@@ -530,7 +544,7 @@ export function createGalaxy3D(
   let W = o.getW(),
     H = o.getH()
   const F = 470
-  const BG = "#0b0e14",
+  const BG = "#071713",
     INK = "#e8ecf4",
     MUT = "#9aa6b8",
     LINE = "#31405a"
@@ -748,7 +762,14 @@ export function createGalaxy3D(
     data.adj[i].forEach((x) => sset!.add(x))
     const yTo = yaw + (reduced() ? 0 : 0.35),
       pTo = Math.min(0.7, Math.max(0.18, pitch))
-    startAnim({ tx: sim[i].x, ty: sim[i].y, tz: sim[i].z, d: frameNeed(i, yTo, pTo), y: yTo, p: pTo })
+    startAnim({
+      tx: sim[i].x,
+      ty: sim[i].y,
+      tz: sim[i].z,
+      d: frameNeed(i, yTo, pTo),
+      y: yTo,
+      p: pTo,
+    })
   }
   function clearFocus() {
     sel = -1
@@ -890,11 +911,14 @@ export function createGalaxy3D(
       const constel = hubFlag[i] && fIdx < 0 && !o.neighborhood
       const full = data.nodes[i].t
       const lbl = constel
-        ? (BL_SECTION_LABELS[data.nodes[i].s] ?? full).toUpperCase()
+        ? (BL_SECTION_LABELS[data.nodes[i].s] ?? full)
         : full.length > 28
           ? full.slice(0, 27) + "…"
           : full
-      ctx.font = (i === fIdx ? "600 " : "") + (constel ? "10.5px" : "11px") + " Inter, -apple-system, sans-serif"
+      ctx.font =
+        (i === fIdx ? "600 " : "") +
+        (constel ? "10.5px" : "11px") +
+        " 'Schibsted Grotesk', -apple-system, sans-serif"
       const w2 = ctx.measureText(lbl).width / 2 + 4
       const lx2 = Math.min(Math.max(sim[i].sx, w2 + 6), W - w2 - 6)
       let ly2 = sim[i].sy - nr(i) * sim[i].ss * 1.5 - 8
@@ -919,7 +943,10 @@ export function createGalaxy3D(
       const n = sim[i]
       n.lo += ((placed.has(i) ? 1 : 0) - n.lo) * EASE
       if (n.lo <= 0.03 || n.lx === undefined) continue
-      ctx.font = (i === fIdx ? "600 " : "") + (n.lc ? "10.5px" : "11px") + " Inter, -apple-system, sans-serif"
+      ctx.font =
+        (i === fIdx ? "600 " : "") +
+        (n.lc ? "10.5px" : "11px") +
+        " 'Schibsted Grotesk', -apple-system, sans-serif"
       ctx.globalAlpha = n.lo * Math.max(n.va, 0.3)
       ctx.lineWidth = 3.5
       ctx.strokeStyle = BG

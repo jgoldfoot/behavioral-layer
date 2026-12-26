@@ -8,6 +8,7 @@ credit: [Joel Goldfoot]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+covers: 2026-12-22/2026-12-26
 tags: [briefing, behavioral-layer, evaluation, monitoring, overfitting, multi-agent]
 ---
 

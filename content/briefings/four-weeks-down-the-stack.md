@@ -8,6 +8,7 @@ credit: [Joel Goldfoot]
 date_added: 2026-08-09
 last_verified: 2026-12-26
 status: live
+covers: 2026-07-13/2026-08-03
 tags: [briefing, behavioral-layer, over-agency, self-report, mcp, benchmarks]
 ---
 

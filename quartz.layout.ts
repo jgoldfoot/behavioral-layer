@@ -1,67 +1,25 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
-// components shared across all pages
+// Every page is one full-width column: the top bar, the page, the footer. Wayfinding lives in the
+// top bar, the homepage library, and the "Read next" band under each note, not in side panels.
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  // The site-level top bar: layer mark + wordmark, ranked nav, theme toggle.
   header: [Component.SiteHeader()],
   afterBody: [],
-  // Persistent steward / provenance line on every page, linking to /about.
   footer: Component.StewardFooter(),
 }
 
-// components for pages that display a single page (e.g. a single note)
+// Notes, essays, and the homepage (quartz/components/pages/Content.tsx decides which).
 export const defaultContentPageLayout: PageLayout = {
-  beforeBody: [
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    Component.ArticleTitle(),
-    // Provenance strip: the note's CI-enforced frontmatter as visible receipts.
-    Component.Provenance(),
-    Component.TagList(),
-  ],
-  left: [
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-      ],
-    }),
-    // Outline | Map: the text tree and the neighborhood galaxy as peer
-    // wayfinding modalities, with a drag splitter on the panel edge.
-    Component.NavPanel(Component.Explorer()),
-  ],
-  // TOC and backlinks do the contextual work; the graph is an ambient thumbnail
-  // whose expand icon leads to the /graph destination page.
-  right: [
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-    Component.Graph(),
-  ],
+  beforeBody: [Component.PageHead()],
+  left: [],
+  right: [],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
+// Section and topic lists.
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle()],
-  left: [
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-      ],
-    }),
-    // Outline | Map: the text tree and the neighborhood galaxy as peer
-    // wayfinding modalities, with a drag splitter on the panel edge.
-    Component.NavPanel(Component.Explorer()),
-  ],
+  beforeBody: [Component.PageHead()],
+  left: [],
   right: [],
 }

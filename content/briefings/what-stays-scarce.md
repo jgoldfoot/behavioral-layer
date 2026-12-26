@@ -9,6 +9,7 @@ date_added: 2026-12-26
 last_verified: 2026-12-26
 tags: [briefing, behavioral-layer, multi-agent, evaluation, alignment, agent-identity, specification]
 status: live
+covers: 2026-08-13/2026-08-31
 ---
 
 *Drafted August 31, 2026, and first published December 26, 2026.*

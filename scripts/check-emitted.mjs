@@ -14,6 +14,9 @@
  *       none is within 10 minutes of now (the build-time fingerprint)
  *   (b) every og:image:type is a well-formed image MIME (no "image/.")
  *   (c) the Google site-verification meta tag is present on the homepage
+ *   (d) the homepage has its lead finding, latest briefing, recent Signal, and
+ *       all five library sections (it is assembled from frontmatter, so a bad
+ *       field could empty a section without failing the build)
  *
  * Run: `node scripts/check-emitted.mjs`  ->  exit 0 clean, exit 1 on any error.
  */
@@ -67,7 +70,25 @@ if (published.size === 1 && [...published.values()][0] > 3) {
 
 const home = join(PUBLIC, "index.html")
 if (existsSync(home) && !readFileSync(home, "utf8").includes("google-site-verification")) {
-  errors.push("homepage is missing the google-site-verification meta tag (Search Console will unverify)")
+  errors.push(
+    "homepage is missing the google-site-verification meta tag (Search Console will unverify)",
+  )
+}
+
+if (existsSync(home)) {
+  const html = readFileSync(home, "utf8")
+  const between = (from, to) => html.split(from)[1]?.split(to)[0] ?? ""
+  const links = (s) => (s.match(/<a [^>]*href="/g) ?? []).length
+  const parts = [
+    ["lead finding", between('<section class="lead"', "</section>"), 2],
+    ["latest briefing", between('<section class="briefing"', "</section>"), 4],
+    ["recent Signal", between('<section class="changed"', "</section>"), 5],
+    ["library", between('<section class="library"', "</section>"), 5],
+  ]
+  for (const [name, part, min] of parts) {
+    if (links(part) < min)
+      errors.push(`homepage "${name}" is empty or short (${links(part)} links)`)
+  }
 }
 
 if (errors.length) {

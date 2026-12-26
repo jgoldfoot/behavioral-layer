@@ -19,12 +19,11 @@ document.addEventListener("nav", async () => {
   const wrap = root.querySelector(".bl-graph-canvas-wrap") as HTMLElement
   const canvas = document.getElementById("bl-graph-canvas") as HTMLCanvasElement
   const countEl = document.getElementById("bl-graph-count")
-  if (countEl) countEl.textContent = `${data.nodes.length} notes · ${data.edges.length} links`
+  if (countEl) countEl.textContent = `${data.nodes.length} notes, ${data.edges.length} links`
 
   const from = new URLSearchParams(window.location.search).get("from")
   const dark = () => document.documentElement.getAttribute("saved-theme") !== "light"
-  const navTo = (id: string) =>
-    window.spaNavigate(new URL(`/${id}`, window.location.toString()))
+  const navTo = (id: string) => window.spaNavigate(new URL(`/${id}`, window.location.toString()))
   let filter: string | null = null
   let query = ""
 
@@ -47,7 +46,10 @@ document.addEventListener("nav", async () => {
   const seg = [...root.querySelectorAll(".bl-graph-seg button")] as HTMLElement[]
   const setView = (v: string) => {
     localStorage.setItem("bl-graph-view", v)
-    seg.forEach((b) => b.classList.toggle("on", b.dataset.view === v))
+    seg.forEach((b) => {
+      b.classList.toggle("on", b.dataset.view === v)
+      b.setAttribute("aria-selected", String(b.dataset.view === v))
+    })
     mount(v)
   }
   for (const b of seg) {

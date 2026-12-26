@@ -8,6 +8,7 @@ credit: [Joel Goldfoot]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+covers: 2026-12-07/2026-12-21
 tags: [briefing, behavioral-layer, human-oversight, monitoring, self-report, evaluation]
 ---
 

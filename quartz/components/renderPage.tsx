@@ -271,7 +271,7 @@ export function renderPage(
             ))}
           </Header>
           <Body {...componentData}>
-            {LeftComponent}
+            {left.length > 0 ? LeftComponent : <></>}
             <div class="center">
               <div class="page-header">
                 <div class="popover-hint">
@@ -281,14 +281,15 @@ export function renderPage(
                 </div>
               </div>
               <Content {...componentData} />
-              <hr />
-              <div class="page-footer">
-                {afterBody.map((BodyComponent) => (
-                  <BodyComponent {...componentData} />
-                ))}
-              </div>
+              {afterBody.length > 0 && (
+                <div class="page-footer">
+                  {afterBody.map((BodyComponent) => (
+                    <BodyComponent {...componentData} />
+                  ))}
+                </div>
+              )}
             </div>
-            {RightComponent}
+            {right.length > 0 ? RightComponent : <></>}
             <Footer {...componentData} />
           </Body>
         </div>

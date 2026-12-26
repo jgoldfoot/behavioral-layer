@@ -9,6 +9,22 @@ credit: [METR]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+lead:
+  date: 2026-12-26
+  headline: METR planted 861 attacks in Anthropic's agent monitoring. Reviewers flagged none.
+  summary: Researchers embedded at Anthropic sent realistic attack transcripts through the system that watches its internal agents. They were testing whether agents could get past oversight, not whether agents want to.
+figure:
+  total: 861
+  percent: 15
+  hit: Stopped
+  miss: Not stopped
+  steps:
+    - value: 861
+      text: attacks planted in the live system. An automated check stopped about 15%.
+    - value: 17
+      text: were shown to human reviewers.
+    - value: 0
+      text: were flagged as concerning.
 tags: [monitoring, ai-control, human-oversight, red-teaming, internal-deployment, independent-assessment]
 ---
 

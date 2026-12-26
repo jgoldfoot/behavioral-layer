@@ -21,6 +21,8 @@ export type FontSpecification =
       name: string
       weights?: number[]
       includeItalic?: boolean
+      /** Optical size range, for families that have one (for example "7..72"). */
+      opticalSize?: string
     }
 
 export interface Theme {
@@ -67,13 +69,18 @@ function formatFontSpecification(
     features.push("ital")
   }
 
+  if (spec.opticalSize) {
+    features.push("opsz")
+  }
+
   if (weights.length > 1) {
+    const size = spec.opticalSize ? `${spec.opticalSize},` : ""
     const weightSpec = italic
       ? weights
-          .flatMap((w) => [`0,${w}`, `1,${w}`])
+          .flatMap((w) => [`0,${size}${w}`, `1,${size}${w}`])
           .sort()
           .join(";")
-      : weights.join(";")
+      : weights.map((w) => `${size}${w}`).join(";")
 
     features.push(`wght@${weightSpec}`)
   }
