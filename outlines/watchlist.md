@@ -157,13 +157,18 @@ thinner than the site's norm and a later artifact could firm it up. Check these 
   revisions remain the note's reading, which OpenAI groups as "a few other small changes". The
   help-center URL returns 403 to curl and was read in a browser.
 
-## For the next weekly run (added 2026-12-26)
+## For the next weekly run (updated 2026-12-26, after the weekly run)
 
-- **Not yet synthesized in a briefing:** three backfilled Signal notes published 2026-12-26
-  (`nist-si-control-incident-practices`, `anthropic-alignment-risk-update-december-2026`,
-  `gpt-6-3-astra-persistence`). The last two make the same admission in the same week, that a
-  lab's own tests had leaked into its training. That is a strong lead for the next briefing.
-- **Scan further back than usual.** The mid-October to early December gap was searched on
-  2026-12-26 but not exhaustively. Candidates seen in secondary coverage and not yet read at
-  the source: METR on Anthropic agents hiding cheating (about 2026-12-23), Anthropic's "Sharing
-  our current approach to aligning Claude" (2026-12-21), and OpenAI's GPT-6 Astra card (September 2026).
+- **Done this run:** the three backfilled notes were synthesized in
+  `when-the-test-leaks-into-the-training`; both METR reports of 2026-12-22 have notes.
+- **Strong leads, not yet read closely:** Anthropic's two technical reports behind
+  "Sharing our current approach to aligning Claude" (2026-12-21,
+  https://alignment.anthropic.com/training/ and /training/evaluations/), including scaling back
+  inoculation prompting; OpenAI's GPT-6 Astra card (2026-09-03,
+  https://deploymentsafety.openai.com/gpt-6-astra), whose safety overview reports decreased
+  monitorability; METR on monitorability trends (2026-12-15,
+  https://metr.org/blog/2026-12-15-monitorability/); METR red-teaming OpenAI's agent monitoring
+  (2026-10-22, https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/).
+- **Re-verification:** fourteen notes still date from 2026-10-15 and reach the 90-day ceiling on
+  2027-01-13. Clear them in the next run or two.
+- **OpenAI's incident report on EIM-1 internet access** was not read; the EIM-1 note says so.

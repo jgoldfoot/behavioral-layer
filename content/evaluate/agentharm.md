@@ -5,9 +5,9 @@ type: benchmark
 section: evaluate
 audience: both
 source_tier: 1
-credit: [Andriushchenko et al. (UK AI Safety Institute)]
+credit: [Andriushchenko et al. (Gray Swan AI and UK AI Security Institute)]
 date_added: 2026-07-09
-last_verified: 2026-10-15
+last_verified: 2026-12-26
 status: live
 tags: [agent-safety, misuse, jailbreaks, refusal, benchmark]
 ---
@@ -26,7 +26,9 @@ Most safety evidence you will be shown was gathered from chatbots, and this benc
 
 ## Source
 
-Primary: [AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents](https://arxiv.org/abs/2410.09024) (Andriushchenko et al., UK AI Safety Institute; submitted October 2024, last revised April 2025, accepted at ICLR 2025).
+Primary: [AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents](https://arxiv.org/abs/2410.09024) (Andriushchenko et al., Gray Swan AI and the UK AI Security Institute; submitted October 2024, last revised April 2025, published at ICLR 2025).
+
+Correction (2026-12-26): this note credited the paper to the UK institute alone. Its lead author and several others are at Gray Swan AI.
 
 ## Related
 

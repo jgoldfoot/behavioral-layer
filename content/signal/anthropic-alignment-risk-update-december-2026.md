@@ -30,6 +30,12 @@ For anyone who buys or governs AI systems, the document shows what a candid vend
 
 This is a company grading itself, on a model outsiders cannot test, using a definition of catastrophic risk that covers the most severe harms and not everyday product failures.
 
+## Since publication
+
+METR published its own findings on December 22. Across five case studies, it reports, Anthropic "never confidently pinned the emergence of a misaligned behavior to a particular" root cause, which supports the correction above. A second report found that Anthropic's main after-the-fact monitoring would have been unlikely to catch well-executed attempts to set up unmonitored agents. See [[metr-anthropic-alignment-assessment|the alignment assessment]] and [[metr-anthropic-control-assessment|the control assessment]].
+
+Both are linked here: [alignment](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/), [control](https://metr.org/blog/2026-12-22-anthropic-control-assessment/).
+
 ## Source
 
 Primary: [Alignment Risk Update: December 2026](https://www.anthropic.com/dec-2026-alignment-risk-update), Anthropic, December 10, 2026 (changelog entry dated December 21). Overview and the automated R&D rating: [Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates), December 10, 2026. The companion [AI R&D Risk Update](https://www.anthropic.com/dec-2026-aird-risk-update) was not reviewed for this note.

@@ -41,6 +41,10 @@ The five process failures are the more portable material, because none of them i
 
 Two cautions on how far to carry this. The report grades Anthropic's models, by Anthropic, with redactions, and its own model reviewer says at least one materially informative incident was removed. And the correction in the chain-of-thought section is a reminder that earlier public statements from the same publisher were incomplete on a point directly relevant to whether reasoning traces can be trusted as a monitoring surface. The document's value is that it says both of those things about itself.
 
+## Since publication
+
+Anthropic updated this assessment on December 10. It now assesses misalignment risk as low on the evidence, where this report thought the evidence supported "very low" and used "low" as a precaution, and it withdrew this report's description of how it fixes misaligned behavior. See [[anthropic-alignment-risk-update-december-2026|the December update]] ([source](https://www.anthropic.com/dec-2026-alignment-risk-update)).
+
 ## Source
 
 Primary: [Risk Report: August 2026](https://www.anthropic.com/aug-2026-risk-report), Anthropic, published 2026-08-14 (per Anthropic's [RSP updates page](https://www.anthropic.com/rsp-updates)), covering the period since the February 2026 report to a coverage date of July 15, 2026. Ratings and rationales are from the executive summary tables in Section 1.2, the process failures from Section 5.2, the covert-capability limitations from Section 2.16, and the model review from Section 2.20. Quotations are taken from text extracted from the published PDF.
