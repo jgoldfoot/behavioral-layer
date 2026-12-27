@@ -26,6 +26,7 @@ import matter from "gray-matter"
 import { checkReadme } from "./check-readme.mjs"
 import { checkStaleness } from "./check-staleness.mjs"
 import { checkBriefings } from "./check-briefings.mjs"
+import { figureProblems } from "./figure.mjs"
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..")
 const CONTENT = join(ROOT, "content")
@@ -229,7 +230,7 @@ for (const file of files) {
     }
     // Presentation fields that reach the front page (clause 7.6). They restate the note, so they
     // are checked against it: a headline is the title in sentence case, and every number in an
-    // evidence figure appears in the body.
+    // evidence figure appears in the body (figure.mjs).
     const plain = (s) =>
       String(s)
         .toLowerCase()
@@ -244,32 +245,12 @@ for (const file of files) {
       }
     }
     if (data.figure !== undefined) {
-      const f = data.figure ?? {}
-      const steps = Array.isArray(f.steps) ? f.steps : []
-      const shaped =
-        Number.isInteger(f.total) &&
-        f.total > 0 &&
-        f.percent >= 0 &&
-        f.percent <= 100 &&
-        f.hit &&
-        f.miss &&
-        steps.length > 0 &&
-        steps.every((s) => Number.isInteger(s?.value) && s.value >= 0 && s.text)
-      if (!shaped) {
-        err(file, `figure needs total, percent, hit, miss, and steps of value + text (clause 7.6)`)
-      } else {
-        const digits = body.replace(/(\d),(?=\d{3})/g, "$1")
-        const has = (n) =>
-          new RegExp(`(?<![\\d.])${String(n).replace(".", "\\.")}(?![\\d]|\\.\\d)`).test(digits)
-        for (const n of [f.total, ...steps.map((s) => s.value)]) {
-          if (n === 0 ? !/\b(none|no|zero|0)\b/i.test(body) : !has(n)) {
-            err(file, `figure number ${n} does not appear in the note (clause 7.6)`)
-          }
-        }
-        if (!has(f.percent) || !digits.includes(`${f.percent}%`)) {
-          err(file, `figure percent ${f.percent}% does not appear in the note (clause 7.6)`)
-        }
-      }
+      for (const problem of figureProblems(data.figure, body)) err(file, `${problem} (clause 7.6)`)
+    } else if (data.lead !== undefined && !String(data.lead?.no_figure ?? "").trim()) {
+      err(
+        file,
+        `the homepage lead needs a figure, or lead.no_figure saying why the finding has none (clause 7.6)`,
+      )
     }
     if (data.covers !== undefined) {
       const [from, to] = String(data.covers).split("/")

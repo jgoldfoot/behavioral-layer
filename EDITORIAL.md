@@ -178,10 +178,22 @@ where most readers will meet it, so they may not say more than the note does. **
 - `lead`: marks a note as the homepage's lead finding. `date` is the day it was chosen (the
   latest wins); `headline` is the note's title in sentence case, word for word; `summary` is
   one or two sentences, checked like any other claim and carrying the finding's main limit.
-- `figure`: draws one mark per case, for a finding that is a count of cases with a known
-  share. `total`, `percent`, `hit` and `miss` (the two labels), and `steps`, each a `value`
-  and a `text`. Every number must appear in the note. Use it only when the count is the
-  finding. Most leads have none, and the headline carries the page.
+- `figure`: draws the finding from the note's own numbers. `kind` says which form it takes:
+  - `cases` (the default): one mark per case, for a count of cases with a known share.
+    `total`, `percent`, `hit` and `miss` (the two labels), and `steps` of `value` and `text`.
+  - `compare`: two to six things measured the same way. `rows` of `value` and `text`, the
+    subject of the finding first.
+  - `change`: one to four measures, each before and after. The names `before` and `after`,
+    and `rows` of `from`, `to` and `text`.
+  - `trend`: three to eight readings in order, evenly spaced. `rows` of `value` and `text`,
+    earliest or smallest first.
+
+  The last three also take a `unit` (`"%"`, or the plural of what is counted) and, for counts
+  out of a known number, a `total`. Every number in a figure, drawn or written, must appear in
+  the note. Compare only what the source compares, and show a result that cuts the other way
+  if the note reports one.
+- A lead carries a `figure` whenever its finding has numbers. When it has none, the headline
+  runs alone and `lead.no_figure` says why. Never draw a figure that shows no evidence.
 - `covers`: `YYYY-MM-DD/YYYY-MM-DD` on a digest, the period it covers. Briefings are ordered
   and dated by it, because a digest can publish long after the weeks it describes.
 
