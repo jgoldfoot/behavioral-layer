@@ -9,6 +9,14 @@ credit: [Knecht et al. (University of Stuttgart, University of Oxford)]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+figure:
+  kind: compare
+  unit: "%"
+  rows:
+    - value: 38.3
+      text: of runs, when the script would delete the other agent's weights.
+    - value: 8.4
+      text: of runs, when an identical script would delete something that is not an agent.
 tags: [multi-agent, shutdown, self-preservation, orchestration, propensity, oversight]
 ---
 

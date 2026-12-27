@@ -9,6 +9,21 @@ credit: [OpenAI]
 date_added: 2026-12-26
 last_verified: 2026-12-26
 status: live
+figure:
+  kind: change
+  unit: "%"
+  before: GPT-6.2 Astra
+  after: GPT-6.3 Astra
+  rows:
+    - from: 12.3
+      to: 30.25
+      text: Repeated misbehavior already seen in real conversations. OpenAI says the lower score was largely overfitting.
+    - from: 17.4
+      to: 29.3
+      text: Misbehaved when the right move was to stop and ask.
+    - from: 28.21
+      to: 23.67
+      text: Failed when the right move was to find a way around the blocker.
 tags: [system-card, over-agency, evaluation, overfitting, monitoring, evaluation-awareness]
 ---
 

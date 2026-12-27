@@ -18,6 +18,7 @@ are: an official lab or project blog, an official changelog or release note, an 
 paper, an official repository, an official model or system card, or a peer-reviewed paper.
 
 1.3 Source tiers, recorded in the `source_tier` field:
+
 - `1` -- primary source as defined in 1.2.
 - `2` -- reputable secondary source that is clearly reporting on a primary source
   (for example, a careful technical write-up that links the original).
@@ -26,23 +27,23 @@ paper, an official repository, an official model or system card, or a peer-revie
 - `original` -- the note is the author's own synthesis (a concept note), not a report of an
   external source. Concept notes take this tier and carry no `url` (see section 10).
 
-1.4 The `url` field MUST point to the single best primary source. Additional corroborating
-primary sources belong in the `## Source` section.
+  1.4 The `url` field MUST point to the single best primary source. Additional corroborating
+  primary sources belong in the `## Source` section.
 
-1.5 Faithful citation always wins over the naming rule in clause 4. You MAY reproduce a
-primary source's real title, authors, identifiers, and URL exactly, even when they contain
-a company or product name. The naming rule governs your own prose, not the citation of a
-source.
+  1.5 Faithful citation always wins over the naming rule in clause 4. You MAY reproduce a
+  primary source's real title, authors, identifiers, and URL exactly, even when they contain
+  a company or product name. The naming rule governs your own prose, not the citation of a
+  source.
 
-1.6 Citable is not notable. Qualifying as a tier-1 source (1.2) makes an artifact
-quotable; it does not earn it a resource note. A resource note requires significance on
-at least one of these axes: peer-reviewed publication; an official artifact of an
-accountable organization (a lab's model card, spec, or changelog); demonstrable
-independent adoption or citation; or clear field-shaping influence. Single-author
-frameworks, self-evaluated benchmarks, and patent-pending proposals wait on the
-watch-list (`outlines/watchlist.md`) until they clear one of those bars. The honesty
-test: would this note exist if the artifact did not flatter the site's own thesis? If
-the answer is no, it waits.
+  1.6 Citable is not notable. Qualifying as a tier-1 source (1.2) makes an artifact
+  quotable; it does not earn it a resource note. A resource note requires significance on
+  at least one of these axes: peer-reviewed publication; an official artifact of an
+  accountable organization (a lab's model card, spec, or changelog); demonstrable
+  independent adoption or citation; or clear field-shaping influence. Single-author
+  frameworks, self-evaluated benchmarks, and patent-pending proposals wait on the
+  watch-list (`outlines/watchlist.md`) until they clear one of those bars. The honesty
+  test: would this note exist if the artifact did not flatter the site's own thesis? If
+  the answer is no, it waits.
 
 ## 2. Freshness
 
@@ -131,20 +132,20 @@ under a dramatized frame still fail this clause.
 7.1 Required frontmatter fields, with valid values, on every resource note and every
 concept note **(CI)**:
 
-| Field           | Rule                                                                 |
-| --------------- | -------------------------------------------------------------------- |
-| `title`         | non-empty string                                                     |
+| Field           | Rule                                                                                                      |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| `title`         | non-empty string                                                                                          |
 | `url`           | required (resource notes); optional for `type: concept`; if present must be an `http(s)` URL (clause 1.1) |
-| `type`          | one of: model, tool, framework, paper, repo, benchmark, post, news, concept |
-| `section`       | one of: behavior, evaluate, build, models, research, signal, briefings |
-| `audience`      | one of: builder, exec, both                                          |
-| `source_tier`   | one of: 1, 2, 3, original                                           |
-| `credit`        | string or list of strings; required (resource notes), optional for `type: concept` (clause 7.5) |
-| `date_added`    | valid `YYYY-MM-DD`                                                   |
-| `last_verified` | valid `YYYY-MM-DD`                                                   |
-| `status`        | one of: live, deprecated, superseded                                |
-| `superseded_by` | optional `[[wikilink]]`; required when `status` is `superseded`     |
-| `tags`          | a list (may be empty)                                               |
+| `type`          | one of: model, tool, framework, paper, repo, benchmark, post, news, concept                               |
+| `section`       | one of: behavior, evaluate, build, models, research, signal, briefings                                    |
+| `audience`      | one of: builder, exec, both                                                                               |
+| `source_tier`   | one of: 1, 2, 3, original                                                                                 |
+| `credit`        | string or list of strings; required (resource notes), optional for `type: concept` (clause 7.5)           |
+| `date_added`    | valid `YYYY-MM-DD`                                                                                        |
+| `last_verified` | valid `YYYY-MM-DD`                                                                                        |
+| `status`        | one of: live, deprecated, superseded                                                                      |
+| `superseded_by` | optional `[[wikilink]]`; required when `status` is `superseded`                                           |
+| `tags`          | a list (may be empty)                                                                                     |
 
 7.2 Resource-note body, in this order: one-sentence summary, `## Why it matters`,
 `## Builder read`, `## Exec read`, `## Caveats`, `## Since publication` (when clause 2.4
@@ -175,20 +176,34 @@ whole field.
 
 7.6 The homepage lays itself out from three optional frontmatter fields. They restate a note
 where most readers will meet it, so they may not say more than the note does. **(CI)**
+
 - `lead`: marks a note as the homepage's lead finding. `date` is the day it was chosen (the
   latest wins); `headline` is the note's title in sentence case, word for word; `summary` is
   one or two sentences, checked like any other claim and carrying the finding's main limit.
-- `figure`: draws one mark per case, for a finding that is a count of cases with a known
-  share. `total`, `percent`, `hit` and `miss` (the two labels), and `steps`, each a `value`
-  and a `text`. Every number must appear in the note. Use it only when the count is the
-  finding. Most leads have none, and the headline carries the page.
+- `figure`: draws the finding from the note's own numbers. `kind` says which form it takes:
+  - `cases` (the default): one mark per case, for a count of cases with a known share.
+    `total`, `percent`, `hit` and `miss` (the two labels), and `steps` of `value` and `text`.
+  - `compare`: two to six things measured the same way. `rows` of `value` and `text`, the
+    subject of the finding first.
+  - `change`: one to four measures, each before and after. The names `before` and `after`,
+    and `rows` of `from`, `to` and `text`.
+  - `trend`: three to eight readings in order, evenly spaced. `rows` of `value` and `text`,
+    earliest or smallest first.
+
+  The last three also take a `unit` (`"%"`, or the plural of what is counted) and, for counts
+  out of a known number, a `total`. Every number in a figure, drawn or written, must appear in
+  the note. Compare only what the source compares, and show a result that cuts the other way
+  if the note reports one.
+
+- A lead carries a `figure` whenever its finding has numbers. When it has none, the headline
+  runs alone and `lead.no_figure` says why. Never draw a figure that shows no evidence.
 - `covers`: `YYYY-MM-DD/YYYY-MM-DD` on a digest, the period it covers. Briefings are ordered
   and dated by it, because a digest can publish long after the weeks it describes.
 
 ## 8. What CI does not check
 
 8.1 CI verifies structure, required fields, link integrity, the em-dash ban, and the
-denylist. It cannot verify that a claim is *true* or that a source is genuinely tier-1.
+denylist. It cannot verify that a claim is _true_ or that a source is genuinely tier-1.
 That judgment is the author's, and it is the most important rule in this document.
 
 ## 9. Exemplars
@@ -225,6 +240,7 @@ merge and the site published nothing from September 23 to December 26. The one e
 is spending money, which always needs the steward.
 
 11.2 A batch publishes only when all of these are true, and publishes itself when they are:
+
 - every CI gate is green on the exact commit being merged;
 - every new or re-dated note went through `scripts/verify-quotes.py`, and every quotation
   presented as a source's words was found in that source;
@@ -232,28 +248,28 @@ is spending money, which always needs the steward.
   freshly fetched text, and the pull request records the result;
 - the change is a pull request, so the record is public even though nobody has to approve it.
 
-11.3 **Leave it out; never leave it waiting.** An item that is unverifiable, in doubt, or
-fails the notability bar (1.6) is dropped from the batch and, if worth another look, logged
-in `outlines/watchlist.md`. The rest of the batch ships. The pipeline never opens a pull
-request that needs someone else to act.
+  11.3 **Leave it out; never leave it waiting.** An item that is unverifiable, in doubt, or
+  fails the notability bar (1.6) is dropped from the batch and, if worth another look, logged
+  in `outlines/watchlist.md`. The rest of the batch ships. The pipeline never opens a pull
+  request that needs someone else to act.
 
-11.4 **Confidentiality is a filter, not a question.** Items centered on an organization the
-steward may work or consult with are left out. Nothing published states or implies his
-employer, clients, or non-public work. The denylist (4.4) stays in force and fails closed.
+  11.4 **Confidentiality is a filter, not a question.** Items centered on an organization the
+  steward may work or consult with are left out. Nothing published states or implies his
+  employer, clients, or non-public work. The denylist (4.4) stays in force and fails closed.
 
-11.5 **Briefings** are written by the pipeline in the steward's voice, and each one says so.
-They use no first-person singular and make no new claim about his experience, history, or
-opinions. The steward's concept notes are his own arguments: the pipeline may correct their
-facts, links, and dates, and may not change what they argue.
+  11.5 **Briefings** are written by the pipeline in the steward's voice, and each one says so.
+  They use no first-person singular and make no new claim about his experience, history, or
+  opinions. The steward's concept notes are his own arguments: the pipeline may correct their
+  facts, links, and dates, and may not change what they argue.
 
-11.6 **Defects are corrected in public.** When a published claim is found wrong, the same run
-fixes it with a dated correction in the note, and adds a check or a clause if one would have
-caught it. If a deploy breaks the site, the merge is reverted first and diagnosed second.
+  11.6 **Defects are corrected in public.** When a published claim is found wrong, the same run
+  fixes it with a dated correction in the note, and adds a check or a clause if one would have
+  caught it. If a deploy breaks the site, the merge is reverted first and diagnosed second.
 
-11.7 The steward is emailed after every publication with what changed, and whenever a run
-fails to publish. He can revert anything at any time. A scheduled watchdog
-(`.github/workflows/cadence-watch.yml`), independent of the pipeline, raises an issue when
-nothing has been published for ten days, because the long stall was silent.
+  11.7 The steward is emailed after every publication with what changed, and whenever a run
+  fails to publish. He can revert anything at any time. A scheduled watchdog
+  (`.github/workflows/cadence-watch.yml`), independent of the pipeline, raises an issue when
+  nothing has been published for ten days, because the long stall was silent.
 
-11.8 The About page describes this process in public. If practice and description diverge,
-fixing that outranks publishing anything new.
+  11.8 The About page describes this process in public. If practice and description diverge,
+  fixing that outranks publishing anything new.

@@ -9,6 +9,8 @@
   --deep: #e2ece5;
   --moss: #dbe8e0;
   --ember: #d4501b;
+  // The figures' green: dark enough beside the ember to separate for color-blind readers.
+  --calm: #0a5c40;
   --on-signal: #ffffff;
   --s1: #e3ede6;
   --s2: #d6e5dc;
@@ -27,6 +29,7 @@
   --deep: #091e1a;
   --moss: #14372f;
   --ember: #ff8c5f;
+  --calm: #45dfa4;
   --on-signal: #08251d;
   --s1: #12332c;
   --s2: #174036;
@@ -254,7 +257,7 @@ strong {
   }
 
   .hit {
-    fill: var(--secondary);
+    fill: var(--calm);
   }
 
   .miss {
@@ -322,17 +325,182 @@ strong {
       height: 20px;
       margin-right: 0.5rem;
       vertical-align: -4px;
-      background: var(--secondary);
+      background: var(--calm);
     }
 
-    .key-miss::before {
+    .key-miss::before,
+    .key-now::before {
       background: var(--ember);
     }
   }
 }
 
+// Shares: solid bars from the page's own left edge, so the page is the scale.
+.plot {
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0;
+  background: var(--deep);
+
+  ul {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .says {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    padding: 0 var(--gut) 0.9rem;
+
+    b {
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.035em;
+      color: var(--dark);
+      white-space: nowrap;
+
+      span {
+        font-weight: 400;
+        color: var(--gray);
+      }
+    }
+
+    p {
+      flex: 1 1 18rem;
+      max-width: 60ch;
+      margin: 0;
+    }
+  }
+
+  .track {
+    position: relative;
+    height: clamp(2rem, 4vw, 3.5rem);
+    background: var(--moss);
+  }
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    forced-color-adjust: none;
+  }
+
+  .bar {
+    width: calc(var(--v) * 100%);
+    background: var(--calm);
+  }
+
+  &.compare li:first-child .bar,
+  &.trend li:last-child .bar {
+    background: var(--ember);
+  }
+
+  .key,
+  figcaption {
+    margin: 0;
+    padding: 0 var(--gut);
+  }
+
+  .key {
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  figcaption {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--gray);
+  }
+
+  // Before is a thin mark, after is a thick one, and the ground between them is the change.
+  .was,
+  .now {
+    width: var(--w);
+    left: calc(var(--at) * (100% - var(--w)));
+  }
+
+  .was {
+    --w: 5px;
+    --at: var(--from);
+    background: var(--calm);
+  }
+
+  .now {
+    --w: 14px;
+    --at: var(--to);
+    background: var(--ember);
+  }
+
+  .moved {
+    left: calc(var(--from) * 100%);
+    width: calc((var(--to) - var(--from)) * 100%);
+    background: color-mix(in srgb, var(--ember) 32%, transparent);
+  }
+
+  .fell .moved {
+    left: calc(var(--to) * 100%);
+    width: calc((var(--from) - var(--to)) * 100%);
+  }
+
+  .key .key-now::before {
+    width: 14px;
+  }
+}
+
+// An ordered series stands up where there is room, and lies down on a phone.
+@media (min-width: 801px) {
+  .plot.trend {
+    padding-top: 0;
+
+    ul {
+      grid-template-columns: repeat(var(--n), 1fr);
+      gap: 3px;
+    }
+
+    li {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+    }
+
+    .track {
+      height: clamp(15rem, 27vw, 24rem);
+    }
+
+    .bar {
+      top: auto;
+      width: 100%;
+      height: calc(var(--v) * 100%);
+    }
+
+    .says {
+      display: block;
+      padding: 1.5rem 1.5rem 0;
+
+      p {
+        margin-top: 0.5rem;
+      }
+    }
+
+    li:first-child .says {
+      padding-left: var(--gut);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-navigated]) .evidence .field svg {
+  html:not([data-navigated]) .evidence .field svg,
+  html:not([data-navigated]) .plot .bar,
+  html:not([data-navigated]) .plot .moved {
     animation: run 1.3s cubic-bezier(0.3, 0.1, 0.2, 1) both;
   }
 

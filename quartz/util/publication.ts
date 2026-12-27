@@ -7,14 +7,35 @@ import { FullSlug, simplifySlug } from "./path"
 
 export const LIBRARY = ["behavior", "evaluate", "build", "models", "research"] as const
 
-/** One evidence figure per note. Every number in it must appear in the note (lint-content.mjs). */
-export interface Figure {
+/**
+ * One evidence figure per note, in the form its finding takes. Every number in it must appear in
+ * the note (scripts/figure.mjs).
+ */
+interface Scale {
+  /** "%", or what is being counted: "simulations". */
+  unit: string
+  /** For counts out of a known total. */
+  total?: number
+}
+export interface Cases {
+  kind?: "cases"
   total: number
   percent: number
   hit: string
   miss: string
   steps: { value: number; text: string }[]
 }
+export interface Rows extends Scale {
+  kind: "compare" | "trend"
+  rows: { value: number; text: string }[]
+}
+export interface Change extends Scale {
+  kind: "change"
+  before: string
+  after: string
+  rows: { from: number; to: number; text: string }[]
+}
+export type Figure = Cases | Rows | Change
 
 interface Lead {
   date: string
