@@ -7,6 +7,9 @@ something an agent says. This fetches the note's `url` and every link in its Sou
 and Since publication sections (HTML or PDF, and the PDF behind any arXiv abstract),
 then reports each quoted phrase that does not appear there.
 
+It also lists quotes found only in a secondary link. Check that the note does not attribute
+those to the primary source: the primary may have been revised since.
+
 A miss is not always an error: notes also put illustrative phrases in quotation marks.
 Every miss needs a decision. If it is presented as the source's words, fix or cut it.
 Needs network and `pypdf`, so it runs in the pipeline, not in CI.
@@ -70,7 +73,7 @@ def check(path):
     text = open(path).read()
     m = re.search(r"^url:\s*(\S+)", text, re.M)
     if not m:
-        return path, [], [], ["no url (original note)"], False
+        return path, [], [], [], ["no url (original note)"], False
     urls = sources(text, m[1])
     with ThreadPoolExecutor(6) as ex:
         got = list(ex.map(fetch, urls))
@@ -78,16 +81,22 @@ def check(path):
     qs = quotes(text)
     parts = lambda q: [p for p in re.split(r"\.\.\.|\u2026|\[[^\]]*\]", q) if len(norm(p)) > 5]
     miss = [q for q in qs if any(norm(p) not in corpus for p in parts(q))]
+    # A page that was revised can hide behind an older announcement that still carries the
+    # old wording (Claude's constitution, 2026-12-26), so say which quotes the `url` lacks.
+    alt = m[1].replace("arxiv.org/abs/", "arxiv.org/pdf/")
+    primary = norm(" ".join(t for u, (_, t) in zip(urls, got) if u in (m[1], alt)))
+    second = [q for q in qs if q not in miss and any(norm(p) not in primary for p in parts(q))]
     info = [f"{c} {len(t):>7} chars  {u}" for u, (c, t) in zip(urls, got)]
-    return path, qs, miss, info, not any(c == "200" and len(x) > 200 for c, x in got)
+    return path, qs, miss, second, info, not any(c == "200" and len(x) > 200 for c, x in got)
 
 if __name__ == "__main__":
     unread = False
     with ThreadPoolExecutor(4) as ex:
-        for path, qs, miss, info, bad in ex.map(check, sys.argv[1:]):
+        for path, qs, miss, second, info, bad in ex.map(check, sys.argv[1:]):
             print(f"\n{path}\n  quotes matched: {len(qs) - len(miss)}/{len(qs)}")
             for line in info: print("  " + line)
             for q in miss: print("  NOT FOUND: " + " ".join(q.split())[:240])
+            for q in second: print("  NOT IN THE PRIMARY url (only in another link): " + " ".join(q.split())[:240])
             if bad:
                 unread = True
                 print("  NO SOURCE COULD BE READ. Do not bump last_verified.")
