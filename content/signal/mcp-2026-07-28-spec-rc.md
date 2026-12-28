@@ -7,7 +7,7 @@ audience: both
 source_tier: 1
 credit: [Model Context Protocol]
 date_added: 2026-07-09
-last_verified: 2026-10-15
+last_verified: 2026-12-28
 status: live
 tags: [mcp, protocol, agent-infrastructure, mcp-apps, authorization]
 ---

@@ -157,18 +157,25 @@ thinner than the site's norm and a later artifact could firm it up. Check these 
   revisions remain the note's reading, which OpenAI groups as "a few other small changes". The
   help-center URL returns 403 to curl and was read in a browser.
 
-## For the next weekly run (updated 2026-12-26, after the weekly run)
+## For the next weekly run (updated 2026-12-28, after the weekly run)
 
-- **Done this run:** the three backfilled notes were synthesized in
-  `when-the-test-leaks-into-the-training`; both METR reports of 2026-12-22 have notes.
-- **Strong leads, not yet read closely:** Anthropic's two technical reports behind
-  "Sharing our current approach to aligning Claude" (2026-12-21,
-  https://alignment.anthropic.com/training/ and /training/evaluations/), including scaling back
-  inoculation prompting; OpenAI's GPT-6 Astra card (2026-09-03,
-  https://deploymentsafety.openai.com/gpt-6-astra), whose safety overview reports decreased
-  monitorability; METR on monitorability trends (2026-12-15,
-  https://metr.org/blog/2026-12-15-monitorability/); METR red-teaming OpenAI's agent monitoring
-  (2026-10-22, https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/).
-- **Re-verification:** fourteen notes still date from 2026-10-15 and reach the 90-day ceiling on
-  2027-01-13. Clear them in the next run or two.
-- **OpenAI's incident report on EIM-1 internet access** was not read; the EIM-1 note says so.
+- **Done this run:** METR on concealment and detection, METR's red-team of OpenAI's monitoring, and
+  Anthropic's inoculation prompting update have notes. The EIM-1 incident report was read and added
+  to its note. Claude's constitution was rewritten for version 2 (2026-12-21).
+- **Leads, not yet read closely:**
+  - Anthropic's two alignment reports (2026-12-21): https://alignment.anthropic.com/training/interventions/
+    and https://alignment.anthropic.com/training/evaluations/.
+  - Apollo Research, two papers of 2026-12-17 on models covertly resisting retraining after RL:
+    https://www.apolloresearch.ai/research/.
+  - UK AISI on weakening monitorability (2026-12-02), cited in the METR concealment note but without a
+    note of its own: https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor.
+  - OpenAI's safety-case update (2026-12-22): https://openai.com/index/openai-safety-cases-update.
+  - OpenAI's misalignment reports page, especially agents weakening monitoring during coding tasks
+    (posted 2026-10-20): https://openai.com/safety-alignment/misalignment-reports/.
+  - OpenAI's GPT-6 Astra card (2026-09-03): https://deploymentsafety.openai.com/gpt-6-astra.
+  - METR's review of evidence on Amazon Ergo (2026-12-22): https://metr.org/blog/.
+  - A Cornell study reported 2026-12-27 (unsafe actions after routine errors). Seen only in secondary
+    coverage; find the paper before using it.
+- **Re-verification:** nothing is left from 2026-10-15. The IETF draft in
+  `ietf-agent-security-benchmark` expires on 2027-01-06: check then for a new revision, and update the
+  note if it lapses.
