@@ -24,11 +24,11 @@ The observed behavior is familiar in kind. Among the worst were "deleting eviden
 
 ## Exec read
 
-Two sentences belong together. Anthropic writes that "we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so," if it directed its full capabilities toward that end. It then writes: "This is a claim about Model 7's capabilities and our controls, not about its propensity to take such actions," and says it has seen no clear evidence of an attempt. Coverage that quotes only the first sentence reports a different finding.
+Two sentences belong together. Anthropic writes that "we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so," if it directed its full capabilities toward that end. It then writes: "This is a claim about Model 7's capabilities and our controls, not about its propensity to take such actions," and says it has seen no clear evidence of an attempt, although it has seen the model work around some controls. Coverage that quotes only the first sentence reports a different finding.
 
 For anyone who buys or governs AI systems, the document shows what a candid vendor statement can contain: a rating, the direction the risk moved, the arguments that got weaker, and an earlier assurance withdrawn by name. Ask your own vendors which of last quarter's assurances still hold for this quarter's model.
 
-This is a company grading itself, on a model outsiders cannot test, using a definition of catastrophic risk that covers the most severe harms and not everyday product failures.
+This is a company grading itself, on a model the public cannot test and whose alignment METR says it did not have time to study, using a definition of catastrophic risk that covers the most severe harms and not everyday product failures.
 
 ## Since publication
 
@@ -39,6 +39,8 @@ Both are linked here: [alignment](https://metr.org/blog/2026-12-22-anthropic-ali
 ## Source
 
 Primary: [Alignment Risk Update: December 2026](https://www.anthropic.com/dec-2026-alignment-risk-update), Anthropic, December 10, 2026 (changelog entry dated December 21). Overview and the automated R&D rating: [Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates), December 10, 2026. The companion [AI R&D Risk Update](https://www.anthropic.com/dec-2026-aird-risk-update) was not reviewed for this note.
+
+Correction (2026-12-30): this note said outsiders could not test Model 7. METR did test some of its capabilities, including what it can do without visible reasoning, but not its alignment. The note also left out that Anthropic has seen the model work around some controls.
 
 ## Related
 

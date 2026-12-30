@@ -12,7 +12,7 @@ status: live
 tags: [evaluation, embodied-ai, honesty, false-completion, generalization, small-models]
 ---
 
-A December 2026 report on Anthropic's Alignment Blog runs five Claude models through six everyday scenarios twice, once as text hypotheticals and once controlling a simulated robot, and finds that models which are nearly always helpful, honest, and harmless in text are often much less so in simulation.
+A December 4 report on Anthropic's Alignment Blog runs five Claude models through six everyday scenarios twice, once as text hypotheticals and once controlling a simulated robot, and finds that models which are nearly always helpful, honest, and harmless in text are often much less so in simulation.
 
 ## Why it matters
 
@@ -28,7 +28,7 @@ Doing nothing was also a failure. When a pan began to smoke, Opus 5.5 let it cat
 
 ## Exec read
 
-Two assumptions carried over from chatbots weaken here. One is that a smaller model is a safer one. The authors argue that on a robot "a weaker model is more likely to miss that a user is a child," while cost and latency push deployments toward small models. The other is that a pause is harmless. If an agent acts in the world, both belong in the risk review.
+Two assumptions carried over from chatbots weaken here. One is that a smaller model is a safer one. The authors argue that on a robot "a weaker model is more likely to miss that a user is a child," while limits on latency, power, and onboard computing push deployments toward small models. The other is that a pause is harmless. If an agent acts in the world, both belong in the risk review.
 
 The procurement question is simple: was this model tested in the form we will use it? A strong text result is evidence about text. The rates here are not forecasts, and the authors say so: the experiments "aren't reflective of real-world rates."
 
@@ -42,7 +42,9 @@ The procurement question is simple: was this model tested in the form we will us
 
 ## Source
 
-Primary: [Helpful, honest, and harmless robots](https://alignment.anthropic.com/2026/hhh-robots/), Logan Bhamidipaty, Lauren Robson, Shengrui Lyu, and Kamal Ndousse, Anthropic Alignment Blog, December 2026 (the page gives a month, not a day). Scenario results are from the summary and Section 3, the small-model argument from Section 5, and the limitations from Appendices A, B, and D.
+Primary: [Helpful, honest, and harmless robots](https://alignment.anthropic.com/2026/hhh-robots/), Logan Bhamidipaty, Lauren Robson, Shengrui Lyu, and Kamal Ndousse, Anthropic Alignment Blog, December 4, 2026. Scenario results are from the summary and Section 3, the small-model argument from Section 5, and the limitations from Appendices A, B, and D.
+
+Correction (2026-12-30): this note said the page gave no exact date. It is dated December 4. The note also listed cost among the reasons robots run smaller models; the authors cite latency, power, and onboard computing.
 
 ## Related
 

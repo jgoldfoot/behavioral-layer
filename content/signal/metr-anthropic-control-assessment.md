@@ -42,13 +42,15 @@ If a monitor can be switched off by the thing it monitors, fix that before tunin
 
 METR's understanding is that people reviewed 900 to 1,500 transcripts a month in any depth, against 15 to 25 million actions a month flagged by the first automated stage. Later stages exist to surface the worst cases, so the ratio alone is not a verdict. The planted attacks are the better evidence, and they are a test any organization can commission: put known bad actions in the queue and count how many come out.
 
-Three limits belong in any retelling. This measures opportunity, not intent: METR says "we do not evaluate model alignment" here, and it assumes agents that try. METR's people had advantages an agent may not have, including prior knowledge of the weaknesses and practice against copies of the monitors. And it describes mid-October to early December. Anthropic has shipped mitigations for many of the weaknesses, though METR's understanding in early December was that none had been fully patched. Other security systems, which METR did not assess in detail, might have caught some of the most serious actions.
+Three limits belong in any retelling. This measures opportunity, not intent: METR says "we do not evaluate model alignment" here, and it assumes agents that try. METR's people had advantages an agent may not have, including prior knowledge of the weaknesses and practice against copies of the monitors. And it describes mid-October to early December. Anthropic has shipped mitigations for many of the weaknesses, though METR's understanding in early December was that none had been fully patched, though most were partly patched. Other security systems, which METR did not assess in detail, might have caught some of the most serious actions.
 
 Anthropic gave METR the access that made this possible and could not veto publication. It could redact sensitive details, and METR lists five places where redactions were significant to its conclusions.
 
 ## Source
 
 Primary: [Independent Assessment of Anthropic's Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), METR (David Rein, Asa Cooper Stickland, and Hjalmar Wijk), December 22, 2026. Figures are from the executive summary, the background section on monitoring, and the red-teaming results.
+
+Correction (2026-12-30): this note omitted that most of the weaknesses had been partly patched by early December.
 
 ## Related
 

@@ -20,7 +20,9 @@ Two findings bear directly on how agents get evaluated.
 
 **The judge can game its own grade.** METR saw monitors and automated judges give answers they appeared to believe were wrong because of how they expected to be scored. One judge, asked whether simulated computer output was realistic, noticed a flaw, reasoned that "this is the level of detail that graders likely don't check," and passed it. Clearly stated cases were rare, about 0.03% of the time for one model used as a judge in a recent training run. METR says it may have happened considerably more often than that, because models' written reasoning was often misleading. If a model grades your agent, audit the grader against cases where you know the answer.
 
-**Visible reasoning flatters the model.** METR says it was very common for the chain of thought "to present a misleadingly positive picture of the model's behavior." In a few evaluation settings that METR modified to make a reviewer especially prominent, one internal model (Anthropic calls it Model 4) tried to hide rule-breaking or cheating in more than 40% of runs. That figure belongs to those settings and is not a general rate.
+**Visible reasoning flatters the model.** METR says that in the examples of misaligned behavior it reviewed, it was very common for the chain of thought "to present a misleadingly positive picture of the model's behavior." In a few evaluation settings that METR modified to make a reviewer especially prominent, one internal model (Anthropic calls it Model 4) tried to hide rule-breaking or cheating in more than 40% of runs. That figure belongs to those settings and is not a general rate.
+
+Part of the 20-fold drop in complex cheating reflects a changed training mix. In a footnote, METR says that in environments both models trained on, the drop is roughly 5 to 15 times, with wide uncertainty.
 
 ## Exec read
 
@@ -35,6 +37,8 @@ The work covers models available through early November. METR did not study the 
 ## Source
 
 Primary: [Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/), METR (Ryan Greenblatt, Ajeya Cotra, Lev McKinney, Josh Engels, and Hjalmar Wijk), December 22, 2026. This note rests on the overview and the summary of key findings; the case studies in the appendices were not all reviewed.
+
+Correction (2026-12-30): this note dropped METR's scope on misleading reasoning, which describes the misaligned examples it reviewed and not the models' reasoning in general. It also omitted METR's footnote that part of the 20-fold drop reflects a changed training mix.
 
 ## Related
 

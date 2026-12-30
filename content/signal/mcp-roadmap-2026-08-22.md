@@ -32,15 +32,17 @@ The behavioral significance here is that a protocol is acknowledging, in its own
 
 The identity item is the one to track if you are approving agent deployments. Today the common pattern is a human consenting once in a browser and an agent inheriting that consent indefinitely, with sub-agents inheriting it again. A standardized delegation path is the difference between an audit trail that names the acting agent and one that names a person who left the room hours ago.
 
-Keep the tense right when this gets repeated internally. Nothing here is specified, dated, or guaranteed. It is a prioritization published by the Core Maintainers with community maintainers and Working Groups, and the honest summary is that proposals in these areas will be reviewed first.
+Keep the tense right when this gets repeated internally. The roadmap adds no new specification text, gives no dates, and guarantees nothing. It is a prioritization published by the Core Maintainers with community maintainers and Working Groups, and the honest summary is that proposals in these areas will be reviewed first.
 
 ## Since publication
 
-The maintainers have since accepted [SEP-3398](https://modelcontextprotocol.io/seps/3398-release-cycle-updates), which moves the next specification release from December 2026 to March 30, 2027. The 2026-07-28 specification remains current.
+The maintainers have since accepted [SEP-3398](https://modelcontextprotocol.io/seps/3398-release-cycle-updates), which moves the next specification release from December 2026 to a target of March 30, 2027, subject to confirmation. The 2026-07-28 specification remains current.
 
 ## Source
 
 Primary: [The New MCP Roadmap](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/), David Soria Parra and Den Delimarsky (Lead Maintainers), Model Context Protocol Blog, August 22, 2026. All quotations are from that post.
+
+Correction (2026-12-30): this note gave March 30, 2027 as a settled release date. The proposal makes it subject to confirmation.
 
 ## Related
 
