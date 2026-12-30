@@ -29,7 +29,7 @@ research cadence. New Signal entries and briefings land most weeks.
 - RSS: https://behaviorlayer.ai/index.xml
 
 ## Related properties
-- https://blog.goldfoot.com
+- https://goldfoot.com/writing/
 - https://bimodal.design
 
 ## Source

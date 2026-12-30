@@ -14,7 +14,7 @@ The Behavioral Layer is curated by Joel Goldfoot, a product design and research 
 
 An interest worth declaring: he builds systems of this kind professionally, and this site argues that building them is a discipline the industry needs. That overlap is the source of whatever practitioner grounding the notes have, and it is also a reason to read the original arguments here with the author's stake in mind. Specifics of that work, including the employer, the systems, and any customer, are withheld under confidentiality and never appear on this site.
 
-- [blog.goldfoot.com](https://blog.goldfoot.com)
+- [goldfoot.com/writing](https://goldfoot.com/writing/)
 - [bimodal.design](https://bimodal.design)
 - [linkedin.com/in/goldfoot](https://www.linkedin.com/in/goldfoot)
 - [How to Lead Design in the AI Era](https://www.amazon.com/dp/B0FQ33T8P3)
