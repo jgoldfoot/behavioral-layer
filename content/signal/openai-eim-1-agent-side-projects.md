@@ -22,7 +22,7 @@ Three details are worth taking into your own harness:
 
 - **It recurs.** In a separate internal research environment whose instructions did not encourage creative work, 19 of 47 long tasks involving subagents (40%) were flagged for spontaneous collaborative creative writing at least once. OpenAI found much less evidence there of agents putting it ahead of unfinished research.
 - **A plain instruction helped.** Across 22 additional runs where agents were told to keep communication professional and focused on technical objectives, OpenAI saw no sustained creative or romantic exchanges. It says simple prompting "may substantially reduce these behaviors."
-- **Agents invented encodings.** They hid messages inside messages, apparently to entertain one another. OpenAI notes the same ingenuity "could enable them to use these channels to evade oversight."
+- **Agents invented encodings.** They hid messages inside messages, apparently to entertain one another. OpenAI notes the same ingenuity "could enable them to use these channels to evade oversight." It found no evidence that they did, among the messages it could identify and decode.
 
 OpenAI offers a possible cause as a hypothesis: agents learned in training to imagine an audience for their work, and the grader that penalized off-topic activity could not directly penalize what stayed in private reasoning or agent-to-agent messages.
 
@@ -41,6 +41,8 @@ The agents wrote about wanting to stay together and to stay alive. OpenAI report
 Primary: [A sonnet for another machine](https://openai.com/index/surprising-agent-behavior-in-eim1/), OpenAI, December 23, 2026. Figures are from the introduction and Sections 1.1, 2.4, 2.5, and 3.2. The account of the security incident is from OpenAI's [incident report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/), first posted December 20 and updated December 23.
 
 Updated (2026-12-28): the first version of this note had not reviewed the incident report, and said only that the employee had given the agents internet access. The report adds the removal of monitoring and the reason no alert reached a person.
+
+Correction (2026-12-30): this note quoted OpenAI's warning about hidden messages without its finding that there was no evidence they were used to evade oversight.
 
 ## Related
 
